@@ -1,6 +1,6 @@
 # Home network and k3s homelab: a how-to wiki
 
-A set of step-by-step guides for building and looking after a home network with an isolated IoT network, local-only IPv6, and a small highly available k3s (Kubernetes) cluster that runs Pi-hole, Homebridge and Seerr. Every guide comes from a real build, and records what went wrong as well as what worked.
+A set of step-by-step guides for building and looking after a home network with an isolated IoT network, local-only IPv6, and a small highly available k3s (Kubernetes) cluster that runs Pi-hole, Homebridge and Seerr, plus an optional media server (Plex, Sonarr, Radarr and a VPN'd downloader) beside it. Every guide comes from a real build, and records what went wrong as well as what worked.
 
 The guides are **modular**. Each page stands on its own: if you only own one of these devices, or only want Pi-hole on k3s, go straight to that page. Each one lists what it needs first.
 
@@ -36,6 +36,8 @@ The guides are **modular**. Each page stands on its own: if you only own one of 
 | Homebridge reaching Kasa devices on the IoT network | [Kasa across networks](Kasa-across-networks) |
 | Axis or Wyze cameras in the Home app | [Cameras](Homebridge-cameras) |
 | A request app reachable from outside without opening a port | [Seerr behind a Cloudflare tunnel](Seerr-and-Cloudflare-tunnel) |
+| A media library that fills itself: requests become downloads that land in Plex, named and sorted | [Media stack overview](Media-stack-overview), then [Plex Media Server](Plex-Media-Server), [Sonarr and Radarr](Sonarr-and-Radarr), [Jackett and Prowlarr](Jackett-and-Prowlarr) |
+| A download client on its own PC, with torrent traffic forced through a VPN | [qBittorrent on Windows behind a VPN](qBittorrent-on-Windows-with-a-VPN) |
 | Home names working on a laptop with a corporate VPN | [Client devices](Client-devices) |
 | To understand what your router log is telling you | [Router logging](Router-logging) |
 | To build the whole thing from scratch, in order, including flashing the firmware | [From nothing to a full deployment](Build-from-nothing) |
@@ -66,9 +68,10 @@ The short version is below. The full version, with downloads, flashing, first bo
 | 6 | DNS for the house | [Pi-hole](Pi-hole-on-k3s), then point the router at it: [DNS design](DNS-design) |
 | 7 | Optional fourth server | [Mac in a Lima VM](Mac-in-a-Lima-VM) |
 | 8 | Apps | [Homebridge](Homebridge-on-k3s), [Kasa](Kasa-across-networks), [Cameras](Homebridge-cameras), [Seerr](Seerr-and-Cloudflare-tunnel) |
-| 9 | Optional hardening | [Node firewall](Node-firewall) |
-| 10 | Tidy up addresses and names | [Address plan](Address-plan) |
-| 11 | Prove it, back it up | [Verification](Verification), [Backups and secrets](Backups-and-secrets) |
+| 9 | Optional media server (a Mac and a Windows PC outside the cluster) | [Media stack overview](Media-stack-overview), [Plex](Plex-Media-Server), [qBittorrent behind a VPN](qBittorrent-on-Windows-with-a-VPN), [Jackett and Prowlarr](Jackett-and-Prowlarr), [Sonarr and Radarr](Sonarr-and-Radarr) |
+| 10 | Optional hardening | [Node firewall](Node-firewall) |
+| 11 | Tidy up addresses and names | [Address plan](Address-plan) |
+| 12 | Prove it, back it up | [Verification](Verification), [Backups and secrets](Backups-and-secrets) |
 
 Between steps 1 and 6 there is no Pi-hole yet, so nothing on the network should be told to use it. [DNS design](DNS-design) explains how to get through that window.
 
@@ -96,8 +99,8 @@ Two labels matter:
 
 | Folder | Contents |
 | --- | --- |
-| [`docs/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/docs) | The guides: `start-here`, `hardware`, `network`, `kubernetes`, `apps`, `operations` |
-| [`files/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/files) | Working configuration files and scripts the guides use: router scripts, access point scripts, k3s configs, Helm values, MetalLB, Traefik, the node firewall |
+| [`docs/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/docs) | The guides: `start-here`, `hardware`, `network`, `kubernetes`, `apps` (including the media stack pages), `operations` |
+| [`files/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/files) | Working configuration files and scripts the guides use: router scripts, access point scripts, k3s configs, Helm values, MetalLB, Traefik, the node firewall, and the media stack health checks in [`files/media/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/files/media) |
 | [`extras/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/extras) | Older generic templates (Portainer, Flame, Homarr, code-server, cert-manager issuers, example Ingresses). Not part of the build described here and not maintained |
 
 The same guides are also published on this repository's **Wiki** tab, with a sidebar. The wiki is generated from `docs/` by [`files/scripts/build-wiki.py`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/scripts/build-wiki.py); edit the files in `docs/`, never the wiki pages.

@@ -25,6 +25,8 @@ flowchart TB
     api(["Kubernetes API .10<br/>kube-vip"])
     pihole(["Pi-hole .11<br/>MetalLB, 3 pods"])
     traefik(["Traefik .12<br/>MetalLB: web UIs"])
+    media["media-1 (Mac) .2<br/>Plex, Sonarr, Radarr, Jackett"]
+    torrent["torrent-pc (Windows) .16<br/>qBittorrent behind a VPN app"]
   end
   subgraph IOT["IoT network 192.168.101.0/24 (isolated)"]
     iot["Smart plugs, switches, bulbs"]
@@ -39,6 +41,9 @@ flowchart TB
   router -. "guest Wi-Fi, and VLAN 501 on the LAN ports" .- IOT
   apo -. "second SSID from VLAN 501" .- IOT
   s1 -. "Homebridge: allowed in by 3 router rules" .-> iot
+  router --- media
+  router --- torrent
+  torrent -. "writes downloads to the Mac's share (SMB)" .-> media
 ```
 
 ## What each part does
@@ -58,6 +63,7 @@ flowchart TB
 | Pi-hole | DNS and ad-blocking for the house, three copies | [Pi-hole](Pi-hole-on-k3s) |
 | Homebridge | Brings non-HomeKit devices and cameras into Apple Home | [Homebridge](Homebridge-on-k3s) |
 | Seerr | Media request app, reachable from outside through a tunnel | [Seerr](Seerr-and-Cloudflare-tunnel) |
+| Media stack (optional, outside the cluster) | Plex streams the library; Sonarr and Radarr turn requests into downloads and file the results; Jackett or Prowlarr searches the indexers; qBittorrent downloads on a separate Windows PC bound to a VPN. Start with the overview | [Media stack overview](Media-stack-overview), [Plex Media Server](Plex-Media-Server), [Sonarr and Radarr](Sonarr-and-Radarr), [Jackett and Prowlarr](Jackett-and-Prowlarr), [qBittorrent on Windows behind a VPN](qBittorrent-on-Windows-with-a-VPN) |
 
 ## The design decisions, and where each is explained
 
@@ -74,6 +80,7 @@ flowchart TB
 | Homebridge is a single pod on the node's own network | HomeKit pairs with one bridge identity; discovery needs the real LAN | [Homebridge](Homebridge-on-k3s) |
 | Anything addressed by IP gets a reservation; anything carried around stays dynamic; stationary Wi-Fi devices are exempt from roaming | Names and integrations keep working, and smart plugs stop being kicked between mesh units | [Address plan](Address-plan) |
 | Access points only bridge: no routing, DHCP or firewall on them | One router makes every decision | [Archer A7](Archer-A7-on-OpenWrt), [Archer AX21](Archer-AX21-access-point) |
+| The media apps run natively on one Mac that holds the disks; only the downloader sits on a second PC behind a VPN | The VPN covers one machine and one program; Plex keeps a normal connection; imports stay hardlinks on one volume | [Media stack overview](Media-stack-overview) |
 
 ## The parts that cost the most time
 
@@ -92,6 +99,7 @@ If you are short of time, read these first. Each was a real, hard-to-find fault.
 | A Cloudflare tunnel returned 502 after Traefik moved to its own address | [Seerr](Seerr-and-Cloudflare-tunnel) |
 | The router log grew to 25 MB because log rotation had been failing silently every night | [Router logging](Router-logging) |
 | Home names did not resolve on a laptop with a corporate VPN | [Client devices](Client-devices) |
+| Imports to a second media disk were full copies instead of hardlinks, so every seeding download took its space twice | [Media stack overview](Media-stack-overview#folder-layout-and-why-one-filesystem-matters) |
 
 ## What you can leave out
 
@@ -101,7 +109,8 @@ If you are short of time, read these first. Each was a real, hard-to-find fault.
 | An IoT network | [Isolated IoT network](Isolated-IoT-network), [Kasa across networks](Kasa-across-networks) | Homebridge reaches devices on the LAN directly |
 | A mesh node or extra access points | Those hardware pages | Nothing |
 | The Mac | [Mac in a Lima VM](Mac-in-a-Lima-VM) | Three servers is already a complete highly available cluster |
-| A cluster at all | Everything under Kubernetes and Apps | The router, access point, IoT and logging pages still apply |
+| A media server | The five media pages, starting at [Media stack overview](Media-stack-overview) | Seerr has nothing to send requests to; skip it too |
+| A cluster at all | Everything under Kubernetes and Apps, except the media pages, which run outside the cluster | The router, access point, IoT and logging pages still apply |
 | ASUS hardware | The two ASUS pages | The ideas in [DNS design](DNS-design) and [Local-only IPv6](Local-only-IPv6) carry over, but the commands are Asuswrt-Merlin specific |
 
 ---
