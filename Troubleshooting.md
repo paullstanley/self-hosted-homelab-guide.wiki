@@ -81,7 +81,7 @@ nslookup example.com 1.1.1.1
 | Ping works, all three lookups fail | The device cannot reach any DNS server | Is it on the right Wi-Fi? Does it have a `192.168.50.x` address? |
 | Second lookup (via `.11`) fails, third (via `1.1.1.1`) works | Pi-hole is not answering. The router's DNS Director normally redirects the third lookup to Pi-hole too, so this result usually means the device has a DNS Director exception | Continue below |
 | Only the first (default) lookup fails | The device is using some other DNS server | macOS: `scutil --dns \| grep nameserver`. A VPN is the usual reason ([Client devices](Client-devices)) |
-| Everything works but one site does not | Pi-hole is blocking it | Pi-hole query log, then add the name to `whitelist:` in [values.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/pihole/values.yaml) and apply it |
+| Everything works but one site does not | Pi-hole is blocking it | Pi-hole query log, then add the name to `whitelist:` in [values.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/pihole/values.yaml) and apply it |
 
 If Pi-hole is not answering:
 
@@ -257,7 +257,7 @@ sudo journalctl -k -f | grep "UFW BLOCK"
 | Result | Meaning | Fix |
 | --- | --- | --- |
 | `Status: inactive` | Not the firewall | Look elsewhere |
-| Block lines with your client's address as `SRC` | The firewall is refusing you | Add the range: `sudo ufw allow from <range>`, and put it in [k3s-firewall.sh](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/firewall/k3s-firewall.sh) |
+| Block lines with your client's address as `SRC` | The firewall is refusing you | Add the range: `sudo ufw allow from <range>`, and put it in [k3s-firewall.sh](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/firewall/k3s-firewall.sh) |
 | Block lines with another **node's** address as `SRC` and `DPT` 7946, 2379, 2380, 10250 or 8472 | The firewall is breaking the cluster | The node list in the script is incomplete, typically for automatically generated IPv6 addresses ([Node firewall](Node-firewall)) |
 | No block lines while it fails | Not the firewall | Routing, DNS, or the app |
 
@@ -284,7 +284,7 @@ The example VPN subnet is `192.168.0.x`.
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | SSH, Homebridge on 8581 or the Kubernetes API time out from `192.168.0.x` | The node firewall allows only `192.168.50.0/24` | Allow the VPN range (the script uses `192.168.0.0/16`) ([Node firewall](Node-firewall)) |
-| Home names do not resolve on the VPN laptop | The VPN's DNS answers instead of Pi-hole, and returns NXDOMAIN | `/etc/hosts` entries from [work-mac-hosts.txt](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/clients/work-mac-hosts.txt) ([Client devices](Client-devices)) |
+| Home names do not resolve on the VPN laptop | The VPN's DNS answers instead of Pi-hole, and returns NXDOMAIN | `/etc/hosts` entries from [work-mac-hosts.txt](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/clients/work-mac-hosts.txt) ([Client devices](Client-devices)) |
 | A name added for a new app does not resolve on the VPN laptop | `/etc/hosts` has no wildcards | Add the name to the `192.168.50.12` line |
 | Works on home Wi-Fi, not from the VPN, and the firewall shows no blocks | The reply has no route back to the VPN subnet | On the node: `ip route get 192.168.0.10`. It should leave via `192.168.50.1` |
 
@@ -321,7 +321,7 @@ cat /etc/resolv.conf
 | You see | Meaning |
 | --- | --- |
 | Only `nameserver 10.43.0.10`, `options ndots:1` | The correct state for Homebridge ([Homebridge](Homebridge-on-k3s)). Go to part 2 |
-| `10.43.0.10` **and** `fd00:1234:5678:4300::a`, `ndots:5` | The DNS block is missing from the values file. For a host-network pod that is the fault. Apply [values.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/homebridge/values.yaml) |
+| `10.43.0.10` **and** `fd00:1234:5678:4300::a`, `ndots:5` | The DNS block is missing from the values file. For a host-network pod that is the fault. Apply [values.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/homebridge/values.yaml) |
 | `1.1.1.1` / `9.9.9.9` | The pod is using the node's own DNS, not the cluster's. Look at its `dnsPolicy` |
 
 **2. Test each name server on its own, 20 times.** Same shell. It is one line; do not break it. It needs Node.js, which the Homebridge image has.
@@ -513,7 +513,7 @@ Lookup tables by area: symptom, cause, fix. The linked page has the detail.
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | Seerr: Cloudflare 502 Bad Gateway | The tunnel route pointed at `localhost:80`; Traefik is on `.12` | Route URL `192.168.50.12`. [Seerr behind a Cloudflare tunnel](Seerr-and-Cloudflare-tunnel) |
-| Helm: "values don't meet the specifications of the schema" (Seerr) | Broken `httpRoute:` block | Use [values.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/seerr/values.yaml) as it is |
+| Helm: "values don't meet the specifications of the schema" (Seerr) | Broken `httpRoute:` block | Use [values.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/seerr/values.yaml) as it is |
 | Homebridge: Bad Gateway | "Enable HTTPS" is on in the Homebridge UI | Turn it off. [Homebridge](Homebridge-on-k3s) |
 | Homebridge only answers on `:8581` | The name points at a node address, or there is no Ingress | `hb.home.example.com` → `.12`, and the Ingress in the Homebridge values file |
 | `http://` does not redirect | The middleware is missing in that namespace | `sudo kubectl apply -f files/traefik/middleware-redirect-https.yaml` |
@@ -528,7 +528,7 @@ Lookup tables by area: symptom, cause, fix. The linked page has the detail.
 | "Timeout after 5 seconds connecting to the device: 192.168.101.x:9999", and ping from `server-1` fails | The `ebtables` ACCEPT rules are gone (Wi-Fi restart) or were never installed | On the router: `sh /jffs/scripts/kasa-guest-allow.sh`. [Kasa across networks](Kasa-across-networks) |
 | A Kasa device never appears | Not in `manualDevices`; discovery cannot cross networks | [Kasa across networks](Kasa-across-networks) |
 | `AuthenticationError (host=…)` | TP-Link account missing or wrong in the plugin | Plugin settings |
-| Kasa stopped when the node firewall went on | The IoT network was not allowed on the Homebridge node | The current [k3s-firewall.sh](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/firewall/k3s-firewall.sh) allows it. [Node firewall](Node-firewall) |
+| Kasa stopped when the node firewall went on | The IoT network was not allowed on the Homebridge node | The current [k3s-firewall.sh](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/firewall/k3s-firewall.sh) allows it. [Node firewall](Node-firewall) |
 | Two camera plugins listed | An old startup script line reinstalled `homebridge-camera-ffmpeg` | Uninstall the old one; make sure the startup script has no `npm install` line for it |
 | Axis cameras show no picture, ffmpeg exit code 8 | Unsupported URL parameters | Use the plain `axis-media/media.amp` URL. [Homebridge cameras](Homebridge-cameras) |
 | Axis cameras buffer endlessly | `vcodec: copy` on the Axis stream | The `libx264` settings in [Homebridge cameras](Homebridge-cameras) |
@@ -577,7 +577,7 @@ Lookup tables by area: symptom, cause, fix. The linked page has the detail.
 | --- | --- | --- |
 | Clients get no `fd00:` address | IPv6 is off on `br0`, or the ip6tables OUTPUT rule is missing | On the router: `service restart_dnsmasq; service restart_firewall`, then `sh /jffs/xt8-bootstrap.sh verify`. [Local-only IPv6](Local-only-IPv6) |
 | The router answers nothing over IPv6 | ip6tables OUTPUT policy is DROP | `service restart_firewall` |
-| The OpenWrt AP shows no IPv6 on `br-lan` | Device-level `ipv6` not set, or only `reload` was used | Run [a7-ap-setup.sh](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/archer-a7/a7-ap-setup.sh). [TP-Link Archer A7 on OpenWrt](Archer-A7-on-OpenWrt) |
+| The OpenWrt AP shows no IPv6 on `br-lan` | Device-level `ipv6` not set, or only `reload` was used | Run [a7-ap-setup.sh](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/archer-a7/a7-ap-setup.sh). [TP-Link Archer A7 on OpenWrt](Archer-A7-on-OpenWrt) |
 | IPv6 ping to the stock-firmware AP times out | Expected; it has no IPv6 address in AP mode | Nothing. [TP-Link Archer AX21](Archer-AX21-access-point) |
 | Router web UI frozen | Too many simultaneous requests | Wait; open one page at a time |
 | Random Wi-Fi drops about hourly | Roaming assistant at -55 dBm | Set it to -70 dBm |
@@ -594,7 +594,7 @@ Lookup tables by area: symptom, cause, fix. The linked page has the detail.
 | UPnP notify timeouts to some computers | Cosmetic | Nothing |
 | Web UI logins to the router from an unexpected subnet | Usually you, arriving through a VPN | Confirm; otherwise change the admin password |
 | An app on one LAN machine cannot reach another through the router after enabling security features | AiProtection, or a VPN client's LAN exception on one of the machines, were the suspects; outcome not recorded | Test with AiProtection off |
-| The live `/jffs/scripts/dnsmasq.postconf` is longer than the repo's copy | Something else (an add-on) appended lines | `cat /jffs/scripts/dnsmasq.postconf` on the router and compare with [dnsmasq.postconf](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/xt8/jffs-scripts/dnsmasq.postconf) |
+| The live `/jffs/scripts/dnsmasq.postconf` is longer than the repo's copy | Something else (an add-on) appended lines | `cat /jffs/scripts/dnsmasq.postconf` on the router and compare with [dnsmasq.postconf](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/xt8/jffs-scripts/dnsmasq.postconf) |
 | OpenWrt AP is back at `192.168.1.1` in routing mode | Factory reset, or a flash without keeping settings | Restore the backup, or run the setup script again |
 
 ### IoT network
@@ -644,7 +644,7 @@ The detail is on each linked page; [Step 12](#step-12-media-a-request-never-show
 | Everything stops after the Mac restarts | Nobody logged in, the Mac sleeps, or the external volume is not mounted yet | [Plex Media Server, Step 1](Plex-Media-Server#step-1-stop-the-mac-sleeping-and-make-it-restart-after-a-power-cut) |
 | Plex Remote Access shows "Not available outside your network" | Port forward missing or pointing at an old address, double NAT, or CGNAT | [Plex Media Server, Step 9](Plex-Media-Server#step-9-remote-access-with-a-manual-port-forward) |
 | Sonarr, Radarr or Prowlarr will not open after an update | The updated app is not self-signed | Run the `codesign` and `xattr` commands again. [Sonarr and Radarr](Sonarr-and-Radarr#step-3-choose-the-branch-and-how-updates-install) |
-| `shows.home.example.com` (or another media name) does not resolve | The Pi-hole entry is missing, or the device does not use Pi-hole | `nslookup shows.home.example.com 192.168.50.11`; [values.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/pihole/values.yaml). [Media stack overview](Media-stack-overview#local-dns-names) |
+| `shows.home.example.com` (or another media name) does not resolve | The Pi-hole entry is missing, or the device does not use Pi-hole | `nslookup shows.home.example.com 192.168.50.11`; [values.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/pihole/values.yaml). [Media stack overview](Media-stack-overview#local-dns-names) |
 
 ## References
 
@@ -662,4 +662,4 @@ The detail is on each linked page; [Step 12](#step-12-media-a-request-never-show
 
 ---
 
-*This page is generated from [`docs/operations/troubleshooting.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/operations/troubleshooting.md). Edit it there, not here.*
+*This page is generated from [`docs/operations/troubleshooting.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/operations/troubleshooting.md). Edit it there, not here.*

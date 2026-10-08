@@ -13,7 +13,7 @@ Example addresses and names are explained in [Conventions](Conventions); substit
 
 ## How it works
 
-- **Nothing is kept on disk.** Every pod rebuilds itself from [`files/pihole/values.yaml`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/pihole/values.yaml) when it starts: blocklists, allowlist, local names. Nothing has to be synchronised between pods, and the values file is the backup.
+- **Nothing is kept on disk.** Every pod rebuilds itself from [`files/pihole/values.yaml`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/pihole/values.yaml) when it starts: blocklists, allowlist, local names. Nothing has to be synchronised between pods, and the values file is the backup.
 - **One address, three pods.** MetalLB (a load balancer for bare-metal clusters) announces `192.168.50.11` and `fd00:1234:5678:50::11` from one node at a time. The DNS and web Services share that one address through MetalLB's shared-IP annotation.
 - **`externalTrafficPolicy: Local`.** The Pi-hole Services keep each client's real source address. The price is that DNS sent to the floating address is answered only by the pod on the node that currently announces it. The other two pods are standbys. If the announcing node dies or has no healthy pod, MetalLB moves the address to another node.
 - **Upstream is DNS-over-HTTPS.** Each pod has a second container, `cloudflared`, listening on `127.0.0.1#5053`. Pi-hole forwards to it, and it sends the queries to `https://1.1.1.1/dns-query` and `https://1.0.0.1/dns-query` on port 443. The ISP cannot read them, and because the traffic is HTTPS rather than DNS, a router rule that redirects all port 53 traffic to Pi-hole does not need an exception for Pi-hole itself.
@@ -30,7 +30,7 @@ Example addresses and names are explained in [Conventions](Conventions); substit
 | You have a **new** admin password | It goes in a Kubernetes Secret, never in the values file. If a password was ever committed to a repository or pasted anywhere, do not reuse it |
 | Every device you name has a fixed or reserved address | A name is only as good as the address behind it |
 
-Edit [`files/pihole/values.yaml`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/pihole/values.yaml) for your addresses, domain, device names and blocklists before installing. The structure of the name lists is described under [Local names](#local-names-in-the-values-file).
+Edit [`files/pihole/values.yaml`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/pihole/values.yaml) for your addresses, domain, device names and blocklists before installing. The structure of the name lists is described under [Local names](#local-names-in-the-values-file).
 
 ## Steps
 
@@ -405,4 +405,4 @@ Before you do, point the router's DHCP DNS server at another resolver, or every 
 
 ---
 
-*This page is generated from [`docs/apps/pihole.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/apps/pihole.md). Edit it there, not here.*
+*This page is generated from [`docs/apps/pihole.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/apps/pihole.md). Edit it there, not here.*

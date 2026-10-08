@@ -35,7 +35,7 @@ Three servers survive one failure. **Four servers also survive only one**: a fou
 
 ## Before you start
 
-Values used in the config files under [files/k3s/config/](https://github.com/paullstanley/homelab-k3s-public/tree/main/files/k3s/config):
+Values used in the config files under [files/k3s/config/](https://github.com/paullstanley/self-hosted-homelab-guide/tree/main/files/k3s/config):
 
 | Setting | Example value | Notes |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ sudo mkdir -p /etc/rancher/k3s
 sudo nano /etc/rancher/k3s/config.yaml
 ```
 
-Paste the contents of [files/k3s/config/server-1.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/k3s/config/server-1.yaml), adjusted to your addresses, and save (Ctrl+O, Enter, Ctrl+X). This file has no secret in it. Then install:
+Paste the contents of [files/k3s/config/server-1.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/k3s/config/server-1.yaml), adjusted to your addresses, and save (Ctrl+O, Enter, Ctrl+X). This file has no secret in it. Then install:
 
 ```sh
 curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION='v1.34.3+k3s1' sh -s - server
@@ -109,7 +109,7 @@ sudo mkdir -p /etc/rancher/k3s
 sudo nano /etc/rancher/k3s/config.yaml
 ```
 
-Paste [files/k3s/config/server-2.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/k3s/config/server-2.yaml), replace `<K3S_TOKEN>` with the token, save, then:
+Paste [files/k3s/config/server-2.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/k3s/config/server-2.yaml), replace `<K3S_TOKEN>` with the token, save, then:
 
 ```sh
 curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION='v1.34.3+k3s1' sh -s - server
@@ -121,7 +121,7 @@ curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION='v1.34.3+k3s1' sh -s - server
 sudo kubectl get nodes
 ```
 
-Repeat on **server-3** with [files/k3s/config/server-3.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/k3s/config/server-3.yaml).
+Repeat on **server-3** with [files/k3s/config/server-3.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/k3s/config/server-3.yaml).
 
 ### Step 3. Optional fourth server
 
@@ -216,7 +216,7 @@ sudo mv /var/lib/rancher/k3s/server/db/etcd /root/k3s-old-etcd
 
 ### Migrate SQLite to etcd
 
-Add `cluster-init: true` to `/etc/rancher/k3s/config.yaml` (and the other lines from [server-1.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/k3s/config/server-1.yaml) that are not there yet), then start k3s and watch the log:
+Add `cluster-init: true` to `/etc/rancher/k3s/config.yaml` (and the other lines from [server-1.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/k3s/config/server-1.yaml) that are not there yet), then start k3s and watch the log:
 
 **Run on: the existing server.**
 
@@ -246,7 +246,7 @@ sudo nano /etc/rancher/k3s/config.yaml
 curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION='v1.34.3+k3s1' sh -s - server
 ```
 
-In the `nano` step, paste the matching joining file ([server-2.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/k3s/config/server-2.yaml) or [server-3.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/k3s/config/server-3.yaml)) with the token filled in. The `ls … && mv …` line only moves the folder if it exists; "No such file or directory" there is the good case.
+In the `nano` step, paste the matching joining file ([server-2.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/k3s/config/server-2.yaml) or [server-3.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/k3s/config/server-3.yaml)) with the token filled in. The `ls … && mv …` line only moves the folder if it exists; "No such file or directory" there is the good case.
 
 > **Pitfall (the leftover `server` folder):** a node that was once a server, even long ago, still has `/var/lib/rancher/k3s/server`. Installed as a joining server it refuses to start with "… newer than datastore and could cause a cluster outage". Moving the folder aside, as the line above does, is the fix; then install again.
 
@@ -388,4 +388,4 @@ To see why any pod will not start: `sudo kubectl -n <namespace> describe pod <na
 
 ---
 
-*This page is generated from [`docs/kubernetes/k3s-ha-cluster.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/kubernetes/k3s-ha-cluster.md). Edit it there, not here.*
+*This page is generated from [`docs/kubernetes/k3s-ha-cluster.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/kubernetes/k3s-ha-cluster.md). Edit it there, not here.*

@@ -114,4 +114,4 @@ Set **Operation Mode** back to router mode in the admin page, or hold the reset 
 
 ---
 
-*This page is generated from [`docs/hardware/tp-link-archer-ax21.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/hardware/tp-link-archer-ax21.md). Edit it there, not here.*
+*This page is generated from [`docs/hardware/tp-link-archer-ax21.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/hardware/tp-link-archer-ax21.md). Edit it there, not here.*

@@ -402,4 +402,4 @@ Every external document cited by the guides, grouped by the page that cites it. 
 
 ---
 
-*This page is generated from [`docs/references.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/references.md). Edit it there, not here.*
+*This page is generated from [`docs/references.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/references.md). Edit it there, not here.*

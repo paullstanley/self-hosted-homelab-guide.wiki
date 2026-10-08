@@ -359,7 +359,7 @@ The backups contain the API keys, the Plex token and the qBittorrent password. K
 | Search one episode by hand (Interactive Search) | Sonarr | Results from several indexers |
 | Grab it; watch Activity > Queue | Sonarr | Downloading, then imported; no "waiting to import" |
 | `ls -li` on the download and the library file | the Mac | Same inode number: hardlinked |
-| [`files/media/media-health.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/media/media-health.sh) | the Mac | See the script's header for expected output |
+| [`files/media/media-health.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/media/media-health.sh) | the Mac | See the script's header for expected output |
 
 The `/ping` endpoint answers without a login; **not verified by the author** on these exact versions.
 
@@ -397,7 +397,7 @@ The Health list (System > Status) links each message to a Servarr wiki section. 
 | **Hardlink failing across volumes**: imports work but use double space, or the log says the hardlink failed and it copied | Root folder and `Downloads` on different volumes, or a filesystem without hardlinks (exFAT). There is no health message for this | Move root folders to the download volume; APFS or Mac OS Extended. [Sonarr FAQ](https://wiki.servarr.com/sonarr/faq) ("Why are there two files?"), [Radarr FAQ](https://wiki.servarr.com/radarr/faq) |
 | Radarr: **Kometa metadata is deprecated** | The Kometa metadata consumer is still enabled | Disable it in Settings > Metadata. [Radarr System](https://wiki.servarr.com/radarr/system#kometa-metadata-is-deprecated) |
 | Radarr: **Movie Folder Format uses deprecated tokens** | File-only tokens in the folder format | Remove them ([Naming](#naming)) |
-| Download client test: cannot connect | qBittorrent down, Web UI bound elsewhere, firewall, VPN app blocking LAN | [qBittorrent on Windows behind a VPN](qBittorrent-on-Windows-with-a-VPN); run [`files/media/qbit-check.ps1`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/media/qbit-check.ps1) on the PC |
+| Download client test: cannot connect | qBittorrent down, Web UI bound elsewhere, firewall, VPN app blocking LAN | [qBittorrent on Windows behind a VPN](qBittorrent-on-Windows-with-a-VPN); run [`files/media/qbit-check.ps1`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/media/qbit-check.ps1) on the PC |
 | Plex connection test fails | Token expired or revoked; possibly Plex set to require secure connections while SSL is off (**not verified**) | Authenticate with Plex.tv again; or use the `plex.direct` address with SSL |
 | Database errors ("database disk image is malformed") | Corrupted SQLite database, often after a crash or power cut | Restore the latest backup (System > Backup). See the Sonarr FAQ |
 
@@ -425,4 +425,4 @@ Media files in the root folders are not touched by any of this.
 
 ---
 
-*This page is generated from [`docs/media/sonarr-and-radarr.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/media/sonarr-and-radarr.md). Edit it there, not here.*
+*This page is generated from [`docs/media/sonarr-and-radarr.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/media/sonarr-and-radarr.md). Edit it there, not here.*

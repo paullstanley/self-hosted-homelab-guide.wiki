@@ -116,7 +116,7 @@ The low block is the one that matters. Everything in it is written down somewher
 | Printers and NAS | Reservation; static on the device is also fine for a NAS | Computers remember a printer or a share by address or by a name you maintain | Printer queues, mounted shares, backup jobs, Pi-hole local names |
 | Game consoles | Reservation if you forward ports to the console or it reports a strict NAT type; otherwise optional | Port forwards need a fixed target | The router's port-forwarding page |
 | Devices with a per-device DNS rule on the router (DNS Director) | No fixed IP needed for the rule | The rule is keyed by MAC address, not by IP. Such a device often needs a fixed address for another reason (a cluster node, for example) | The DNS Director client list |
-| Anything you gave a name in Pi-hole | Reservation or static | A local name is a fixed line "address, name". When the device gets another address, the name still answers, with the old address | `additionalHostsEntries` in [`files/pihole/values.yaml`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/pihole/values.yaml) |
+| Anything you gave a name in Pi-hole | Reservation or static | A local name is a fixed line "address, name". When the device gets another address, the name still answers, with the old address | `additionalHostsEntries` in [`files/pihole/values.yaml`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/pihole/values.yaml) |
 | Phones, tablets, laptops, watches | **No** | They come and go, nothing addresses them, and many use private MAC addresses (below), so a reservation may not even match | Nowhere. Do not give them Pi-hole names either |
 | Guests | **No** | Same, and you will never see them again | Nowhere |
 
@@ -232,12 +232,12 @@ For each device in the category:
 
    | Place | Where |
    | --- | --- |
-   | Pi-hole local names | `additionalHostsEntries` in [`files/pihole/values.yaml`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/pihole/values.yaml); see [Pi-hole](Pi-hole-on-k3s) |
+   | Pi-hole local names | `additionalHostsEntries` in [`files/pihole/values.yaml`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/pihole/values.yaml); see [Pi-hole](Pi-hole-on-k3s) |
    | Homebridge Kasa plugin | `manualDevices` in the plugin config; see [Kasa devices across networks](Kasa-across-networks) |
    | Camera URLs | `source` and `stillImageSource` in the camera plugin config; see [Homebridge cameras](Homebridge-cameras) |
    | Port forwards | WAN > Virtual Server / Port Forwarding on the router |
    | Hosts files | On client machines; see [Client devices](Client-devices) |
-   | Router rules and scripts | Anything in `/jffs/scripts/` that names an address, for example `HB_HOSTS` in [`homenet.conf`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/xt8/jffs-scripts/homenet.conf) |
+   | Router rules and scripts | Anything in `/jffs/scripts/` that names an address, for example `HB_HOSTS` in [`homenet.conf`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/xt8/jffs-scripts/homenet.conf) |
    | Host firewalls | Rules that allow a named address |
 
 2. **Check the new address is free.**
@@ -541,7 +541,7 @@ Expect `0` or close to it. If you use Scribe, the log is at `/opt/var/log/messag
 | A device ignores its reservation and its MAC is right | It still holds its old lease | Reconnect or restart it, or wait up to half the lease time. `DHCPNAK` lines for its MAC in the router log are the router refusing the old address, which is the move happening |
 | A device ignores its reservation, MAC right, restarted | The address is set statically on the device, so it never asks | Switch the device to automatic (DHCP) addressing |
 | A reservation outside the pool is refused or has no effect | The router's page requires addresses inside the pool | Widen the pool again (Step 5) |
-| A name resolves to the old address | The Pi-hole local name was not updated; or the answer is cached | Fix the line in [`files/pihole/values.yaml`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/pihole/values.yaml) and run the upgrade command. Check with `dig +short <name> @192.168.50.11`. Flush the client's cache (on macOS: `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder`) |
+| A name resolves to the old address | The Pi-hole local name was not updated; or the answer is cached | Fix the line in [`files/pihole/values.yaml`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/pihole/values.yaml) and run the upgrade command. Check with `dig +short <name> @192.168.50.11`. Flush the client's cache (on macOS: `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder`) |
 | A name resolves to two addresses | Two lines for the same name, one stale | Remove the old line |
 | A Kasa device is unreachable after renumbering; log shows `[Errno 113] Connect call failed`, `[Errno 111]` or "Marking offline" | `manualDevices` still lists the old address; or the device has not yet taken the new one | Power the device off and on, confirm the new address with `ping` and `nc -vz -w 3 <address> 9999`, correct `manualDevices`, restart Homebridge |
 | A Kasa device answers ping at the new address but times out on port 9999 | Not an address problem: the router rule that lets replies out of the guest network is missing | [Kasa devices across networks](Kasa-across-networks), Troubleshooting |
@@ -578,4 +578,4 @@ Going back to "everything automatic" brings back the original problem. Phase 1 o
 
 ---
 
-*This page is generated from [`docs/network/address-plan.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/network/address-plan.md). Edit it there, not here.*
+*This page is generated from [`docs/network/address-plan.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/network/address-plan.md). Edit it there, not here.*

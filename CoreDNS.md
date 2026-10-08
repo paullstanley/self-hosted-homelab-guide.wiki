@@ -129,7 +129,7 @@ dnsConfig:
 | `searches` | Keeps short service names working |
 | `ndots: 1` | A name containing at least one dot is tried as written first, so outside names cost one lookup instead of five |
 
-A complete working example is the DNS block in [files/homebridge/values.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/homebridge/values.yaml); see [Homebridge](Homebridge-on-k3s). Any other host-network app needs the same block.
+A complete working example is the DNS block in [files/homebridge/values.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/homebridge/values.yaml); see [Homebridge](Homebridge-on-k3s). Any other host-network app needs the same block.
 
 Ordinary pods (not `hostNetwork`) are not affected. They reach the IPv6 service address through their node.
 
@@ -313,4 +313,4 @@ To remove the host-network fix, delete the `dnsPolicy` and `dnsConfig` keys from
 
 ---
 
-*This page is generated from [`docs/kubernetes/coredns.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/kubernetes/coredns.md). Edit it there, not here.*
+*This page is generated from [`docs/kubernetes/coredns.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/kubernetes/coredns.md). Edit it there, not here.*

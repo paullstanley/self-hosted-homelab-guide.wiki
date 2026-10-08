@@ -152,7 +152,7 @@ Only Plex's port is ever forwarded on the router. Sonarr, Radarr, Jackett and qB
 
 ### Local DNS names
 
-Names are easier to remember than ports and addresses, and survive moving an app. With [Pi-hole](Pi-hole-on-k3s), add service names to `dnsmasq.customDnsEntries` in [`files/pihole/values.yaml`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/pihole/values.yaml):
+Names are easier to remember than ports and addresses, and survive moving an app. With [Pi-hole](Pi-hole-on-k3s), add service names to `dnsmasq.customDnsEntries` in [`files/pihole/values.yaml`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/pihole/values.yaml):
 
 ```yaml
 dnsmasq:
@@ -239,8 +239,8 @@ Two read-only scripts in this repo check the stack from each side. They change n
 
 | Script | Run on | What it checks | Status |
 | --- | --- | --- | --- |
-| [`files/media/media-health.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/media/media-health.sh) | the Mac `media-1`, as the user that runs the apps | The apps answer, their health lists, the volumes are mounted, free space, the download folder, and that qBittorrent's Web UI is reachable. It reads each app's API key from the app's own config file on the Mac | Tested against a mock API on Linux only; **not yet run on a Mac by the author** |
-| [`files/media/qbit-check.ps1`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/media/qbit-check.ps1) | the Windows PC `torrent-pc`, as the user that runs qBittorrent | qBittorrent is running, its settings, the VPN adapter binding, the save path and the Web UI | Parse-checked only; **not yet run by the author** |
+| [`files/media/media-health.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/media/media-health.sh) | the Mac `media-1`, as the user that runs the apps | The apps answer, their health lists, the volumes are mounted, free space, the download folder, and that qBittorrent's Web UI is reachable. It reads each app's API key from the app's own config file on the Mac | Tested against a mock API on Linux only; **not yet run on a Mac by the author** |
+| [`files/media/qbit-check.ps1`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/media/qbit-check.ps1) | the Windows PC `torrent-pc`, as the user that runs qBittorrent | qBittorrent is running, its settings, the VPN adapter binding, the save path and the Web UI | Parse-checked only; **not yet run by the author** |
 
 **Run on: the Mac**, from the root of this repo. Settings such as the qBittorrent address and the volumes can be overridden with environment variables; the defaults are the example values.
 
@@ -307,4 +307,4 @@ By hand, end to end:
 
 ---
 
-*This page is generated from [`docs/media/media-stack-overview.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/media/media-stack-overview.md). Edit it there, not here.*
+*This page is generated from [`docs/media/media-stack-overview.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/media/media-stack-overview.md). Edit it there, not here.*

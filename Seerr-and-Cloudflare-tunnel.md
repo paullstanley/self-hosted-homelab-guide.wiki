@@ -39,7 +39,7 @@ Should Seerr be highly available? No. It keeps its database in one file on one v
 
 ### Step 1. Install Seerr
 
-Review [`files/seerr/values.yaml`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/seerr/values.yaml) and set your host name and time zone.
+Review [`files/seerr/values.yaml`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/seerr/values.yaml) and set your host name and time zone.
 
 **Run on: server-1**, from the root of this repo
 
@@ -218,4 +218,4 @@ Deleting the namespace deletes Seerr's data. Back it up first.
 
 ---
 
-*This page is generated from [`docs/apps/seerr-cloudflare-tunnel.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/apps/seerr-cloudflare-tunnel.md). Edit it there, not here.*
+*This page is generated from [`docs/apps/seerr-cloudflare-tunnel.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/apps/seerr-cloudflare-tunnel.md). Edit it there, not here.*

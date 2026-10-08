@@ -21,7 +21,7 @@ A default-deny host firewall blocks k3s in three ways unless it is told otherwis
 2. **Pod to host.** Traffic from pods arrives on the virtual interfaces `cni0`, `flannel.1` and `flannel-v6.1`, with source addresses in the pod and service ranges.
 3. **Forwarded traffic.** A request to a service's floating address is not delivered to the host; it is **forwarded** (routed on) to a pod. `ufw` denies forwarded traffic by default. Without `default allow routed`, Kubernetes networking stops.
 
-The script [files/firewall/k3s-firewall.sh](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/firewall/k3s-firewall.sh) builds the rules in an order that matters, because `ufw` uses the first rule that matches:
+The script [files/firewall/k3s-firewall.sh](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/firewall/k3s-firewall.sh) builds the rules in an order that matters, because `ufw` uses the first rule that matches:
 
 | Order | Rule | Effect |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ Enabling a firewall over SSH can lock you out. The script arms a systemd timer (
 
 ## Before you start
 
-Edit the variables at the top of [files/firewall/k3s-firewall.sh](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/firewall/k3s-firewall.sh):
+Edit the variables at the top of [files/firewall/k3s-firewall.sh](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/firewall/k3s-firewall.sh):
 
 | Variable | Example | Set it to |
 | --- | --- | --- |
@@ -327,4 +327,4 @@ sudo ufw --force reset
 
 ---
 
-*This page is generated from [`docs/kubernetes/node-firewall.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/kubernetes/node-firewall.md). Edit it there, not here.*
+*This page is generated from [`docs/kubernetes/node-firewall.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/kubernetes/node-firewall.md). Edit it there, not here.*

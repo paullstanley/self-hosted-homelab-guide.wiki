@@ -375,4 +375,4 @@ To move the server to another Mac, follow [Plex: Move an install to another syst
 
 ---
 
-*This page is generated from [`docs/media/plex-media-server.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/media/plex-media-server.md). Edit it there, not here.*
+*This page is generated from [`docs/media/plex-media-server.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/media/plex-media-server.md). Edit it there, not here.*

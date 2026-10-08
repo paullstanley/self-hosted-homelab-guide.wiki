@@ -266,7 +266,7 @@ The health script on this Mac checks Jackett, Sonarr, Radarr, Plex and the qBitt
 bash files/media/media-health.sh
 ```
 
-The Jackett part prints `[ OK ] listening on TCP 9117` and `[ OK ] <n> configured indexers`. Sonarr and Radarr health warnings about indexers show as `[HLTH]` lines. The script is read-only. It has been tested against a mock Sonarr API on Linux, **not yet run on a Mac by the author**. See [`files/media/media-health.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/media/media-health.sh) for its settings.
+The Jackett part prints `[ OK ] listening on TCP 9117` and `[ OK ] <n> configured indexers`. Sonarr and Radarr health warnings about indexers show as `[HLTH]` lines. The script is read-only. It has been tested against a mock Sonarr API on Linux, **not yet run on a Mac by the author**. See [`files/media/media-health.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/media/media-health.sh) for its settings.
 
 In Sonarr and Radarr: **Settings > Indexers > Test All** passes, and **System > Status** shows no indexer warnings.
 
@@ -340,4 +340,4 @@ To remove Prowlarr: delete its apps under **Settings > Apps** first if you want 
 
 ---
 
-*This page is generated from [`docs/media/jackett-and-prowlarr.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/media/jackett-and-prowlarr.md). Edit it there, not here.*
+*This page is generated from [`docs/media/jackett-and-prowlarr.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/media/jackett-and-prowlarr.md). Edit it there, not here.*

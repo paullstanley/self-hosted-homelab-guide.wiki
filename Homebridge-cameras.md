@@ -37,7 +37,7 @@ In the Homebridge UI, **Plugins**, install `@homebridge-plugins/homebridge-camer
 
 ### Step 2. Add the cameras
 
-The working config is [`files/homebridge/config-examples/camera-ffmpeg.json`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/homebridge/config-examples/camera-ffmpeg.json). Paste it into the plugin's JSON config and replace addresses, names and the `<...>` placeholders. Paste the whole block; a cut-off paste gives a config "verification warning".
+The working config is [`files/homebridge/config-examples/camera-ffmpeg.json`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/homebridge/config-examples/camera-ffmpeg.json). Paste it into the plugin's JSON config and replace addresses, names and the `<...>` placeholders. Paste the whole block; a cut-off paste gives a config "verification warning".
 
 An Axis camera, transcoded:
 
@@ -171,4 +171,4 @@ Remove the camera entries (or uninstall the plugin) and restart Homebridge. Remo
 
 ---
 
-*This page is generated from [`docs/apps/homebridge-cameras.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/apps/homebridge-cameras.md). Edit it there, not here.*
+*This page is generated from [`docs/apps/homebridge-cameras.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/apps/homebridge-cameras.md). Edit it there, not here.*

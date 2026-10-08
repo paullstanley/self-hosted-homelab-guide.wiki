@@ -280,4 +280,4 @@ The folder fix needs no undo. To stop the advertisement logging, add the `quiet-
 
 ---
 
-*This page is generated from [`docs/network/router-logging.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/network/router-logging.md). Edit it there, not here.*
+*This page is generated from [`docs/network/router-logging.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/network/router-logging.md). Edit it there, not here.*

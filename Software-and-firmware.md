@@ -408,7 +408,7 @@ Pitfalls:
 | | |
 | --- | --- |
 | **Where** | [kube-vip.io](https://kube-vip.io/docs/usage/k3s/), releases on [kube-vip/kube-vip](https://github.com/kube-vip/kube-vip/releases), chart in [kube-vip/helm-charts](https://github.com/kube-vip/helm-charts) (repo `https://kube-vip.github.io/helm-charts`) |
-| **Download** | Nothing by hand: k3s's Helm controller fetches the chart named in [`files/k3s/kube-vip/helmchart.yaml`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/k3s/kube-vip/helmchart.yaml). Seen in October 2026: kube-vip v1.2.4 (16 Sep); chart 0.11.1 with appVersion v1.2.3 |
+| **Download** | Nothing by hand: k3s's Helm controller fetches the chart named in [`files/k3s/kube-vip/helmchart.yaml`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/k3s/kube-vip/helmchart.yaml). Seen in October 2026: kube-vip v1.2.4 (16 Sep); chart 0.11.1 with appVersion v1.2.3 |
 | **Update** | The HelmChart in this repo names no chart version, so k3s takes the newest chart when it (re)installs it. To control updates, add `version: <CHART_VERSION>` under `spec:` and re-apply the file; raise it when you choose |
 | **Check version** | `sudo kubectl -n kube-system get ds -o wide \| grep kube-vip` (image tag) |
 
@@ -457,7 +457,7 @@ What this means: the pinned sidecar still encrypts DNS, but gets no more fixes a
 | **Where** | Image [homebridge/docker-homebridge](https://github.com/homebridge/docker-homebridge), published as `ghcr.io/homebridge/homebridge` (formerly `oznu/homebridge`). UI: [homebridge-config-ui-x](https://github.com/homebridge/homebridge-config-ui-x). Chart: `k8s-at-home/homebridge` from the [archived k8s-at-home charts](https://github.com/k8s-at-home/charts) |
 | **Download** | Image tags: `latest` / `ubuntu` (stable, Ubuntu 24.04), dated tags such as `2026-09-25` (newest stable seen in October 2026), `beta`, `alpha`, `legacy` (Homebridge 1.x). Chart 5.3.2, last released 2022 |
 | **First install** | [Homebridge](Homebridge-on-k3s#step-1-install) |
-| **Update** | **Update the image, not from inside the UI.** Set `image.tag` to a dated tag in [`files/homebridge/values.yaml`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/homebridge/values.yaml) and `helm upgrade` with the whole file. Plugins are updated from the UI's Plugins page; they live in the `/homebridge` volume |
+| **Update** | **Update the image, not from inside the UI.** Set `image.tag` to a dated tag in [`files/homebridge/values.yaml`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/homebridge/values.yaml) and `helm upgrade` with the whole file. Plugins are updated from the UI's Plugins page; they live in the `/homebridge` volume |
 | **Check version** | The UI dashboard shows Homebridge, UI and Node.js versions |
 
 - Since the 2025-06-25 image, updates of Homebridge core, the UI and Node.js made inside the container are overwritten when the container is recreated.
@@ -473,7 +473,7 @@ What this means: the pinned sidecar still encrypts DNS, but gets no more fixes a
 | **Where** | [seerr-team/seerr](https://github.com/seerr-team/seerr), docs at [docs.seerr.dev](https://docs.seerr.dev/getting-started/kubernetes/). Image `ghcr.io/seerr-team/seerr` |
 | **Download** | Newest release seen in October 2026: v3.5.0 (28 Sep 2026). Official chart `oci://ghcr.io/seerr-team/seerr/seerr-chart` (3.9.1 with appVersion v3.4.1 on the development branch README) |
 | **First install** | This build uses a community chart: [Seerr](Seerr-and-Cloudflare-tunnel#step-1-install-seerr) |
-| **Update** | Pin `image.tag` to a release in [`files/seerr/values.yaml`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/seerr/values.yaml) and `helm upgrade`. Back up the config volume first ([Backups and secrets](Backups-and-secrets#step-7-seerr)) |
+| **Update** | Pin `image.tag` to a release in [`files/seerr/values.yaml`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/seerr/values.yaml) and `helm upgrade`. Back up the config volume first ([Backups and secrets](Backups-and-secrets#step-7-seerr)) |
 | **Check version** | `helm list -n seerr`; the image tag |
 
 - Seerr runs as UID 1000 (`node`). After a migration, the config folder must be owned by `1000:1000`.
@@ -633,7 +633,7 @@ codesign --force --deep -s - /Applications/Sonarr.app && xattr -rd com.apple.qua
 | | |
 | --- | --- |
 | **Where** | [FlareSolverr/FlareSolverr](https://github.com/FlareSolverr/FlareSolverr), [releases](https://github.com/FlareSolverr/FlareSolverr/releases). Image `ghcr.io/flaresolverr/flaresolverr` (also `flaresolverr/flaresolverr` on Docker Hub), multi-arch: amd64, arm64, arm/v7, 386 |
-| **Download** | Newest seen in October 2026: **v3.5.0** (marked Latest). Ready-made binaries exist for Windows x64 and Linux x64 only; the cluster uses the image. The manifest [`files/flaresolverr/flaresolverr.yaml`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/flaresolverr/flaresolverr.yaml) ships with `:latest` |
+| **Download** | Newest seen in October 2026: **v3.5.0** (marked Latest). Ready-made binaries exist for Windows x64 and Linux x64 only; the cluster uses the image. The manifest [`files/flaresolverr/flaresolverr.yaml`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/flaresolverr/flaresolverr.yaml) ships with `:latest` |
 | **First install** | `sudo kubectl apply -f files/flaresolverr/flaresolverr.yaml` ([FlareSolverr for Jackett and Prowlarr](FlareSolverr-for-Jackett-and-Prowlarr#step-3-apply-it)). **Not yet applied by the author** |
 | **Update** | Change the `image:` tag in the manifest to the new release (for example `ghcr.io/flaresolverr/flaresolverr:v3.5.0`), then `sudo kubectl apply -f files/flaresolverr/flaresolverr.yaml` and `sudo kubectl -n flaresolverr rollout status deploy/flaresolverr`. With `:latest` and `imagePullPolicy: IfNotPresent`, a node keeps its cached image, so pin a tag to control updates. No data to back up |
 | **Check version** | `curl -s http://192.168.50.13:8191/` from the Jackett host; the JSON reply has a `version` field next to `"msg": "FlareSolverr is ready!"` |
@@ -778,4 +778,4 @@ After an update round, run [Step 1](#step-1-find-out-what-you-run-now) again and
 
 ---
 
-*This page is generated from [`docs/operations/software-and-firmware.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/operations/software-and-firmware.md). Edit it there, not here.*
+*This page is generated from [`docs/operations/software-and-firmware.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/operations/software-and-firmware.md). Edit it there, not here.*

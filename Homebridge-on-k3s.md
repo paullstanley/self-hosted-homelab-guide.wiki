@@ -50,7 +50,7 @@ sudo kubectl -n homebridge rollout status deployment homebridge
 sudo kubectl -n homebridge get pods -o wide
 ```
 
-What this does: adds the chart repository, creates the namespace, applies the Traefik rule that redirects `http://` to `https://`, installs the chart with [`files/homebridge/values.yaml`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/homebridge/values.yaml), and waits for the pod.
+What this does: adds the chart repository, creates the namespace, applies the Traefik rule that redirects `http://` to `https://`, installs the chart with [`files/homebridge/values.yaml`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/homebridge/values.yaml), and waits for the pod.
 
 - The middleware file creates `redirect-https` in both the `pihole` and `homebridge` namespaces, which is why both namespaces are created. If you do not run Pi-hole, delete that part of the file instead. "AlreadyExists" is fine.
 - The pod must show the node you intended in the `NODE` column.
@@ -121,7 +121,7 @@ The settings page may also show "Config validation failed - you can still save y
 
 ## The DNS block (required on a dual-stack cluster)
 
-[`files/homebridge/values.yaml`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/homebridge/values.yaml) sets:
+[`files/homebridge/values.yaml`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/homebridge/values.yaml) sets:
 
 ```yaml
 dnsPolicy: None
@@ -403,4 +403,4 @@ Deleting the namespace deletes the volume claim and, with the default `local-pat
 
 ---
 
-*This page is generated from [`docs/apps/homebridge.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/apps/homebridge.md). Edit it there, not here.*
+*This page is generated from [`docs/apps/homebridge.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/apps/homebridge.md). Edit it there, not here.*

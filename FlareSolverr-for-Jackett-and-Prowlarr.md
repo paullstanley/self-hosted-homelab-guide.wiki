@@ -6,7 +6,7 @@ Example addresses and names are explained in [Conventions](Conventions); substit
 
 | | |
 | --- | --- |
-| **Applies to** | Written for Jackett v0.24 on an Intel Mac (`media-1`, `192.168.50.2`) and a k3s v1.34 cluster with MetalLB v0.15.3 (Raspberry Pi 4 servers plus an arm64 Lima VM). The manifest [`files/flaresolverr/flaresolverr.yaml`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/flaresolverr/flaresolverr.yaml) was **validated with kubeconform but not yet applied by the author**. Nothing on this page has been run against a live indexer yet |
+| **Applies to** | Written for Jackett v0.24 on an Intel Mac (`media-1`, `192.168.50.2`) and a k3s v1.34 cluster with MetalLB v0.15.3 (Raspberry Pi 4 servers plus an arm64 Lima VM). The manifest [`files/flaresolverr/flaresolverr.yaml`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/flaresolverr/flaresolverr.yaml) was **validated with kubeconform but not yet applied by the author**. Nothing on this page has been run against a live indexer yet |
 | **Also works for** | Prowlarr instead of Jackett (its settings are described from the Servarr wiki). Any Kubernetes cluster with a load balancer, or any Docker host. FlareSolverr on the same Mac, or on a Windows PC, is described below and **not verified by the author** |
 | **Time** | 15 minutes on the cluster, plus a test per indexer |
 | **You need first** | Jackett or Prowlarr running: [Jackett and Prowlarr](Jackett-and-Prowlarr). For the recommended option, a k3s cluster with MetalLB: [Highly available k3s](HA-k3s-cluster) and [Load balancers](Load-balancers) |
@@ -77,7 +77,7 @@ Expected: no output. If a Service already holds `192.168.50.13`, pick another fr
 
 ### Step 2. Read and adjust the manifest
 
-Open [`files/flaresolverr/flaresolverr.yaml`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/flaresolverr/flaresolverr.yaml). It creates:
+Open [`files/flaresolverr/flaresolverr.yaml`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/flaresolverr/flaresolverr.yaml). It creates:
 
 | Object | What it does |
 | --- | --- |
@@ -269,4 +269,4 @@ For the Mac variants: stop `python src/flaresolverr.py` and delete its folder, o
 
 ---
 
-*This page is generated from [`docs/media/flaresolverr.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/media/flaresolverr.md). Edit it there, not here.*
+*This page is generated from [`docs/media/flaresolverr.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/media/flaresolverr.md). Edit it there, not here.*

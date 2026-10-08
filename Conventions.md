@@ -85,7 +85,7 @@ The media names point straight at the machines, not at Traefik, because those ap
 
 ## Replacing the examples in the files
 
-The files in [`files/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/files) contain the same examples. After cloning, list where each one appears before you change it:
+The files in [`files/`](https://github.com/paullstanley/self-hosted-homelab-guide/tree/main/files) contain the same examples. After cloning, list where each one appears before you change it:
 
 **Run on: your computer**, in the root of the repo.
 
@@ -105,7 +105,7 @@ grep -rl "home.example.com" files | xargs sed -i '' 's/home\.example\.com/home.m
 
 > **Pitfall:** replace the most specific value first. Changing `192.168.50.` before `192.168.50.11` is fine, but a careless pattern such as `192.168.5` also matches `192.168.50.` and `192.168.5.`. Check the result with `git diff` before you use any file.
 
-> **Pitfall:** the scripts for the router and the access point keep their values in a short block at the top (`THE SPEC` in `xt8-bootstrap.sh`, the variables at the top of `a7-ap-setup.sh`). Change them there, or pass them as environment variables where the page says you can, rather than editing lines further down. The media scripts work the same way: [`media-health.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/media/media-health.sh) takes `QBIT_HOST`, `VOLUMES`, `DOWNLOADS` and the app URLs as environment variables, and [`qbit-check.ps1`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/media/qbit-check.ps1) takes `-VpnAdapter`, `-SavePath` and `-MediaServer` as parameters.
+> **Pitfall:** the scripts for the router and the access point keep their values in a short block at the top (`THE SPEC` in `xt8-bootstrap.sh`, the variables at the top of `a7-ap-setup.sh`). Change them there, or pass them as environment variables where the page says you can, rather than editing lines further down. The media scripts work the same way: [`media-health.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/media/media-health.sh) takes `QBIT_HOST`, `VOLUMES`, `DOWNLOADS` and the app URLs as environment variables, and [`qbit-check.ps1`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/media/qbit-check.ps1) takes `-VpnAdapter`, `-SavePath` and `-MediaServer` as parameters.
 
 ## How commands are shown
 
@@ -124,4 +124,4 @@ grep -rl "home.example.com" files | xargs sed -i '' 's/home\.example\.com/home.m
 
 ---
 
-*This page is generated from [`docs/start-here/conventions.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/start-here/conventions.md). Edit it there, not here.*
+*This page is generated from [`docs/start-here/conventions.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/start-here/conventions.md). Edit it there, not here.*

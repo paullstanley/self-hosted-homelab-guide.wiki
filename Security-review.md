@@ -341,4 +341,4 @@ Each change has its reverse in the same place: tick password login back on, set 
 
 ---
 
-*This page is generated from [`docs/operations/security-review.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/operations/security-review.md). Edit it there, not here.*
+*This page is generated from [`docs/operations/security-review.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/operations/security-review.md). Edit it there, not here.*

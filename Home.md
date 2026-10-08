@@ -1,4 +1,4 @@
-# Home network and k3s homelab: a how-to wiki
+# Self-hosted homelab guide: home network, k3s and a media server
 
 A set of step-by-step guides for building and looking after a home network with an isolated IoT network, local-only IPv6, and a small highly available k3s (Kubernetes) cluster that runs Pi-hole, Homebridge and Seerr, plus an optional media server (Plex, Sonarr, Radarr and a VPN'd downloader) beside it. Every guide comes from a real build, and records what went wrong as well as what worked.
 
@@ -100,17 +100,17 @@ Two labels matter:
 
 | Folder | Contents |
 | --- | --- |
-| [`docs/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/docs) | The guides: `start-here`, `hardware`, `network`, `kubernetes`, `apps` (apps on the cluster and client devices), `media` (the optional media server: Plex, Sonarr, Radarr, Jackett or Prowlarr, FlareSolverr, qBittorrent), `operations` |
-| [`files/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/files) | Working configuration files and scripts the guides use: router scripts, access point scripts, k3s configs, Helm values, MetalLB, Traefik, the node firewall, the media stack health checks in [`files/media/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/files/media), and the FlareSolverr manifest for the cluster in [`files/flaresolverr/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/files/flaresolverr) |
-| [`extras/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/extras) | Older generic templates (Portainer, Flame, Homarr, code-server, cert-manager issuers, example Ingresses). Not part of the build described here and not maintained |
+| [`docs/`](https://github.com/paullstanley/self-hosted-homelab-guide/tree/main/docs) | The guides: `start-here`, `hardware`, `network`, `kubernetes`, `apps` (apps on the cluster and client devices), `media` (the optional media server: Plex, Sonarr, Radarr, Jackett or Prowlarr, FlareSolverr, qBittorrent), `operations` |
+| [`files/`](https://github.com/paullstanley/self-hosted-homelab-guide/tree/main/files) | Working configuration files and scripts the guides use: router scripts, access point scripts, k3s configs, Helm values, MetalLB, Traefik, the node firewall, the media stack health checks in [`files/media/`](https://github.com/paullstanley/self-hosted-homelab-guide/tree/main/files/media), and the FlareSolverr manifest for the cluster in [`files/flaresolverr/`](https://github.com/paullstanley/self-hosted-homelab-guide/tree/main/files/flaresolverr) |
+| [`extras/`](https://github.com/paullstanley/self-hosted-homelab-guide/tree/main/extras) | Older generic templates (Portainer, Flame, Homarr, code-server, cert-manager issuers, example Ingresses). Not part of the build described here and not maintained |
 
-The same guides are also published on this repository's **Wiki** tab, with a sidebar. The wiki is generated from `docs/` by [`files/scripts/build-wiki.py`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/scripts/build-wiki.py); edit the files in `docs/`, never the wiki pages.
+The same guides are also published on this repository's **Wiki** tab, with a sidebar. The wiki is generated from `docs/` by [`files/scripts/build-wiki.py`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/scripts/build-wiki.py); edit the files in `docs/`, never the wiki pages.
 
 Run commands that mention a path such as `files/pihole/values.yaml` from the root of a clone of this repository:
 
 ```sh
-git clone https://github.com/<YOUR_ACCOUNT>/homelab-k3s-public.git
-cd homelab-k3s-public
+git clone https://github.com/<YOUR_ACCOUNT>/self-hosted-homelab-guide.git
+cd self-hosted-homelab-guide
 ```
 
 ## Before you copy anything
@@ -126,8 +126,8 @@ Corrections, additions for other hardware, and reports of steps that no longer w
 
 ## License
 
-[MIT](https://github.com/paullstanley/homelab-k3s-public/blob/main/LICENSE). Use it, change it, share it.
+[MIT](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/LICENSE). Use it, change it, share it.
 
 ---
 
-*This page is generated from [`README.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/README.md). Edit it there, not here.*
+*This page is generated from [`README.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/README.md). Edit it there, not here.*

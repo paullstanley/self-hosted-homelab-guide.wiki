@@ -58,4 +58,4 @@
 - [Security review](Security-review)
 - [References](References)
 
-[Files and scripts](https://github.com/paullstanley/homelab-k3s-public/tree/main/files)
+[Files and scripts](https://github.com/paullstanley/self-hosted-homelab-guide/tree/main/files)

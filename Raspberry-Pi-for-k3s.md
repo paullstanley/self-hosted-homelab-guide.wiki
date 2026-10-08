@@ -349,4 +349,4 @@ Raspberry Pi Imager, Raspberry Pi OS releases, bootloader (EEPROM) updates and t
 
 ---
 
-*This page is generated from [`docs/hardware/raspberry-pi.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/hardware/raspberry-pi.md). Edit it there, not here.*
+*This page is generated from [`docs/hardware/raspberry-pi.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/hardware/raspberry-pi.md). Edit it there, not here.*

@@ -205,4 +205,4 @@ A failed row is a symptom. Look it up in [Troubleshooting](Troubleshooting), whi
 
 ---
 
-*This page is generated from [`docs/operations/verification.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/operations/verification.md). Edit it there, not here.*
+*This page is generated from [`docs/operations/verification.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/operations/verification.md). Edit it there, not here.*

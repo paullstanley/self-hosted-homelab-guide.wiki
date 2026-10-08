@@ -44,7 +44,7 @@ With both running, things can look fine for months: MetalLB assigns the addresse
 - IPv6 LoadBalancer Services go to `<pending>`.
 - Clients configured with the MetalLB address get no answer. The values file that clearly asks for `.11` looks as if it is being ignored.
 
-The fix is `disable: servicelb` in `/etc/rancher/k3s/config.yaml` on **every** server, then a k3s restart on each. One server without the line is enough to bring ServiceLB back. All four example files in [files/k3s/config/](https://github.com/paullstanley/homelab-k3s-public/tree/main/files/k3s/config) carry it.
+The fix is `disable: servicelb` in `/etc/rancher/k3s/config.yaml` on **every** server, then a k3s restart on each. One server without the line is enough to bring ServiceLB back. All four example files in [files/k3s/config/](https://github.com/paullstanley/self-hosted-homelab-guide/tree/main/files/k3s/config) carry it.
 
 Turning it off has side effects wherever something relied on "the service answers on every node's address":
 
@@ -65,7 +65,7 @@ Turning it off has side effects wherever something relied on "the service answer
 | Traefik address | `192.168.50.12` | Inside the MetalLB pool |
 | MetalLB version | `v0.15.3` | Use exactly this one; see Pitfalls |
 
-Edit [files/metallb/config.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/metallb/config.yaml) and [files/k3s/kube-vip/helmchart.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/k3s/kube-vip/helmchart.yaml) to your addresses before applying them.
+Edit [files/metallb/config.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/metallb/config.yaml) and [files/k3s/kube-vip/helmchart.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/k3s/kube-vip/helmchart.yaml) to your addresses before applying them.
 
 ## Steps
 
@@ -114,7 +114,7 @@ sudo kubectl get ipaddresspools,l2advertisements -n metallb-system
 
 The first line installs MetalLB. The second waits for its controller. The third creates the address pools and the layer-2 advertisement. The last lists them.
 
-What [files/metallb/config.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/metallb/config.yaml) defines:
+What [files/metallb/config.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/metallb/config.yaml) defines:
 
 | Object | Name | Content | Why |
 | --- | --- | --- | --- |
@@ -141,7 +141,7 @@ You should see `traefik` with external address `192.168.50.12`.
 
 ### Step 4. The HTTPS redirect middleware
 
-A Traefik **Middleware** is a small rule applied to requests before they reach the app. [files/traefik/middleware-redirect-https.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/traefik/middleware-redirect-https.yaml) defines one named `redirect-https` that sends `http://` requests to `https://` with a permanent redirect.
+A Traefik **Middleware** is a small rule applied to requests before they reach the app. [files/traefik/middleware-redirect-https.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/traefik/middleware-redirect-https.yaml) defines one named `redirect-https` that sends `http://` requests to `https://` with a permanent redirect.
 
 An Ingress can only refer to a Middleware as `<namespace>-<name>@kubernetescrd`, so the file contains **one copy per namespace** that needs it. As shipped it has copies for the namespaces `pihole` and `homebridge`. Edit it to the namespaces of your own apps: copy one block and change `namespace:`.
 
@@ -167,7 +167,7 @@ Traefik serves its own self-signed certificate for local names, so browsers show
 
 ### Step 5. kube-vip for the API address
 
-[files/k3s/kube-vip/helmchart.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/k3s/kube-vip/helmchart.yaml) is a `HelmChart` object. k3s has a built-in Helm controller that installs any chart described this way, so no `helm` command is needed. What it sets:
+[files/k3s/kube-vip/helmchart.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/k3s/kube-vip/helmchart.yaml) is a `HelmChart` object. k3s has a built-in Helm controller that installs any chart described this way, so no `helm` command is needed. What it sets:
 
 | Value | Setting | Meaning |
 | --- | --- | --- |
@@ -218,7 +218,7 @@ For each new web app:
 
 1. Give its Service type `ClusterIP` (internal only), not `LoadBalancer`.
 2. Give it an Ingress with class `traefik` and a host name, for example `app.home.example.com`.
-3. Make that name resolve to `192.168.50.12` on your LAN. With Pi-hole from this wiki, that is a line `address=/app.home.example.com/192.168.50.12` in [files/pihole/values.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/pihole/values.yaml); see [Pi-hole](Pi-hole-on-k3s).
+3. Make that name resolve to `192.168.50.12` on your LAN. With Pi-hole from this wiki, that is a line `address=/app.home.example.com/192.168.50.12` in [files/pihole/values.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/pihole/values.yaml); see [Pi-hole](Pi-hole-on-k3s).
 4. For a client that does not use your LAN's DNS (a laptop on a work VPN, say), add the name to its hosts file; see [Client devices](Client-devices).
 
 Traefik tells the apps apart by the host name in each request, which is how they all share one address.
@@ -327,4 +327,4 @@ In order: remove kube-vip (first set any kubeconfig that uses `192.168.50.10` ba
 
 ---
 
-*This page is generated from [`docs/kubernetes/load-balancers.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/kubernetes/load-balancers.md). Edit it there, not here.*
+*This page is generated from [`docs/kubernetes/load-balancers.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/kubernetes/load-balancers.md). Edit it there, not here.*

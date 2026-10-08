@@ -61,11 +61,11 @@ Asuswrt-Merlin runs user scripts from `/jffs/scripts/` at fixed moments. `dnsmas
 
 There are two ways. Both give the same result.
 
-**Option A: the bootstrap script.** [`files/xt8/xt8-bootstrap.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/xt8/xt8-bootstrap.sh) writes these scripts together with everything else that router needs, sets the related `nvram` values (`ipv6_service=disabled`, an empty IPv6 firewall rule list, and the Pi-hole as IPv6 DNS in case native IPv6 is ever enabled), restarts the services and verifies the result. Edit the values at the top (`ULA_NET`, `DOMAIN` and so on) and follow [ASUS ZenWiFi XT8](ASUS-ZenWiFi-XT8-router). It only owns the text between its two marker lines in each hook file, so other add-ons' lines survive.
+**Option A: the bootstrap script.** [`files/xt8/xt8-bootstrap.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/xt8/xt8-bootstrap.sh) writes these scripts together with everything else that router needs, sets the related `nvram` values (`ipv6_service=disabled`, an empty IPv6 firewall rule list, and the Pi-hole as IPv6 DNS in case native IPv6 is ever enabled), restarts the services and verifies the result. Edit the values at the top (`ULA_NET`, `DOMAIN` and so on) and follow [ASUS ZenWiFi XT8](ASUS-ZenWiFi-XT8-router). It only owns the text between its two marker lines in each hook file, so other add-ons' lines survive.
 
 > **Not verified:** The bootstrap script was syntax-checked and run against stand-in commands, not on a real router. The rules it installs are the ones in Option B, which were entered by hand on a real router and confirmed working. Do the first real run when you have time to watch it.
 
-**Option B: by hand.** Reference copies of the files are in [`files/xt8/jffs-scripts/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/files/xt8/jffs-scripts). Those copies read their addresses from `homenet.conf` and show only the block this repo owns. The self-contained versions below are equivalent.
+**Option B: by hand.** Reference copies of the files are in [`files/xt8/jffs-scripts/`](https://github.com/paullstanley/self-hosted-homelab-guide/tree/main/files/xt8/jffs-scripts). Those copies read their addresses from `homenet.conf` and show only the block this repo owns. The self-contained versions below are equivalent.
 
 > **Pitfall:** `/jffs/scripts/dnsmasq.postconf` and `/jffs/scripts/firewall-start` are shared hook files. Add-ons such as Skynet keep their own lines in them. **Add to an existing file; do not overwrite it.** Check first with `cat /jffs/scripts/firewall-start`.
 
@@ -166,7 +166,7 @@ service restart_firewall
 
 A bridged access point passes the router's advertisements to its Wi-Fi clients without any configuration. The only decisions are about the access point itself: give it one static address, and make sure it **advertises nothing** and has no prefix of its own.
 
-[`files/archer-a7/a7-ap-setup.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/archer-a7/a7-ap-setup.sh) does this; the full walkthrough is on [Archer A7 on OpenWrt](Archer-A7-on-OpenWrt). The IPv6 part by hand:
+[`files/archer-a7/a7-ap-setup.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/archer-a7/a7-ap-setup.sh) does this; the full walkthrough is on [Archer A7 on OpenWrt](Archer-A7-on-OpenWrt). The IPv6 part by hand:
 
 **Run on: the access point** (`ssh root@192.168.50.3`).
 
@@ -402,4 +402,4 @@ Clients drop their `fd00:` addresses when the prefix lifetime runs out, or at on
 
 ---
 
-*This page is generated from [`docs/network/local-only-ipv6.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/network/local-only-ipv6.md). Edit it there, not here.*
+*This page is generated from [`docs/network/local-only-ipv6.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/network/local-only-ipv6.md). Edit it there, not here.*

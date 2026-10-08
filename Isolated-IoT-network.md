@@ -167,7 +167,7 @@ LuCI then checks that it can still reach the device. **If it cannot within 90 se
 
 ### Step 8. The script alternative
 
-[`files/archer-a7/a7-iot-ssid.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/archer-a7/a7-iot-ssid.sh) makes the same changes. It takes its inputs as environment variables:
+[`files/archer-a7/a7-iot-ssid.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/archer-a7/a7-iot-ssid.sh) makes the same changes. It takes its inputs as environment variables:
 
 | Variable | Required | Default | Meaning |
 | --- | --- | --- | --- |
@@ -248,16 +248,16 @@ Software that reaches a device by address loses it when the address changes. On 
 
 **Rule 3 is the one that is easy to miss.** ASUS guest isolation is not in `iptables`. It is in `ebtables -t broute`, as DROP rules for ICMP and TCP from the guest Wi-Fi interface to `192.168.50.0/24`. Those rules discarded the IoT devices' replies even though rules 1 and 2 allowed them. With only rules 1 and 2, a ping from the server to an IoT device simply times out.
 
-The rules live in three files under `/jffs/scripts/`. Reference copies: [`files/xt8/jffs-scripts/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/files/xt8/jffs-scripts).
+The rules live in three files under `/jffs/scripts/`. Reference copies: [`files/xt8/jffs-scripts/`](https://github.com/paullstanley/self-hosted-homelab-guide/tree/main/files/xt8/jffs-scripts).
 
 | File | Runs when | Does |
 | --- | --- | --- |
-| [`homenet.conf`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/xt8/jffs-scripts/homenet.conf) | read by the others | The values: `GUEST_PREFIX="192.168.101."`, `GUEST_NET="192.168.101.0/24"`, `GUEST_WL="wl0.1"`, `HB_HOSTS="192.168.50.5,192.168.50.6,192.168.50.7"` |
-| [`firewall-start`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/xt8/jffs-scripts/firewall-start) | after every firewall restart | Rules 1 and 2, then calls the next file |
-| [`kasa-guest-allow.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/xt8/jffs-scripts/kasa-guest-allow.sh) | called by `firewall-start` and `service-event-end` | Rule 3 |
-| [`service-event-end`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/xt8/jffs-scripts/service-event-end) | after any router service event | Puts rule 3 back after a Wi-Fi restart |
+| [`homenet.conf`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/xt8/jffs-scripts/homenet.conf) | read by the others | The values: `GUEST_PREFIX="192.168.101."`, `GUEST_NET="192.168.101.0/24"`, `GUEST_WL="wl0.1"`, `HB_HOSTS="192.168.50.5,192.168.50.6,192.168.50.7"` |
+| [`firewall-start`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/xt8/jffs-scripts/firewall-start) | after every firewall restart | Rules 1 and 2, then calls the next file |
+| [`kasa-guest-allow.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/xt8/jffs-scripts/kasa-guest-allow.sh) | called by `firewall-start` and `service-event-end` | Rule 3 |
+| [`service-event-end`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/xt8/jffs-scripts/service-event-end) | after any router service event | Puts rule 3 back after a Wi-Fi restart |
 
-**Option A: the bootstrap script.** [`files/xt8/xt8-bootstrap.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/xt8/xt8-bootstrap.sh) installs all of them. Set `GUEST_PREFIX`, `GUEST_NET`, `GUEST_WL` and `HB_HOSTS` at the top to your values and follow [ASUS ZenWiFi XT8](ASUS-ZenWiFi-XT8-router).
+**Option A: the bootstrap script.** [`files/xt8/xt8-bootstrap.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/xt8/xt8-bootstrap.sh) installs all of them. Set `GUEST_PREFIX`, `GUEST_NET`, `GUEST_WL` and `HB_HOSTS` at the top to your values and follow [ASUS ZenWiFi XT8](ASUS-ZenWiFi-XT8-router).
 
 > **Not verified:** The bootstrap script was syntax-checked and run against stand-in commands, not on a real router. The rules themselves were entered by hand on a real router and confirmed working: twelve IoT devices answered the server through them.
 
@@ -450,4 +450,4 @@ More symptoms across the whole build: [Troubleshooting](Troubleshooting).
 
 ---
 
-*This page is generated from [`docs/network/isolated-iot-network.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/network/isolated-iot-network.md). Edit it there, not here.*
+*This page is generated from [`docs/network/isolated-iot-network.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/network/isolated-iot-network.md). Edit it there, not here.*

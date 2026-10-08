@@ -28,7 +28,7 @@ A device finds `pihole.home.example.com` by asking its DNS server. On the home n
 
 ### Step 1. A work laptop on a VPN: add home names to the hosts file
 
-The lines to add are kept in [`files/clients/work-mac-hosts.txt`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/clients/work-mac-hosts.txt):
+The lines to add are kept in [`files/clients/work-mac-hosts.txt`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/clients/work-mac-hosts.txt):
 
 ```
 192.168.50.12 pihole.home.example.com hb.home.example.com traefik.home.example.com
@@ -240,4 +240,4 @@ This restores the hosts file saved in Step 1. Remove `~/.kube/config` from a lap
 
 ---
 
-*This page is generated from [`docs/apps/client-devices.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/apps/client-devices.md). Edit it there, not here.*
+*This page is generated from [`docs/apps/client-devices.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/apps/client-devices.md). Edit it there, not here.*

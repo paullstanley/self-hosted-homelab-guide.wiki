@@ -44,7 +44,7 @@ On the router, reserve the device's address by MAC. On the XT8: **LAN → DHCP S
 
 ### Step 3. List every device under `manualDevices`
 
-The full example is [`files/homebridge/config-examples/kasa-python.json`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/homebridge/config-examples/kasa-python.json). Paste it into the plugin's JSON config (Plugins → the plugin → JSON Config), then fill in your addresses and account. Paste the whole block; a cut-off paste gives a config "verification warning".
+The full example is [`files/homebridge/config-examples/kasa-python.json`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/homebridge/config-examples/kasa-python.json). Paste it into the plugin's JSON config (Plugins → the plugin → JSON Config), then fill in your addresses and account. Paste the whole block; a cut-off paste gives a config "verification warning".
 
 ```json
 {
@@ -92,11 +92,11 @@ The rules are derived, explained and installed in [Isolated IoT network](Isolate
 | 2 | `iptables` FORWARD | `192.168.101.0/24` → those hosts allowed for **replies only** |
 | 3 | `ebtables -t broute` | ICMP and TCP from the guest Wi-Fi to the node addresses accepted **ahead of** the guest-isolation DROP rules |
 
-Rule 3 is the one that is easy to miss. ASUS guest isolation is done in `ebtables`, not `iptables`, so rules 1 and 2 alone look right and still do not work. A Wi-Fi restart on the router wipes rule 3; the `service-event-end` script puts it back by calling [`kasa-guest-allow.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/xt8/jffs-scripts/kasa-guest-allow.sh). All three are installed by [`xt8-bootstrap.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/xt8/xt8-bootstrap.sh); see [ASUS ZenWiFi XT8](ASUS-ZenWiFi-XT8-router).
+Rule 3 is the one that is easy to miss. ASUS guest isolation is done in `ebtables`, not `iptables`, so rules 1 and 2 alone look right and still do not work. A Wi-Fi restart on the router wipes rule 3; the `service-event-end` script puts it back by calling [`kasa-guest-allow.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/xt8/jffs-scripts/kasa-guest-allow.sh). All three are installed by [`xt8-bootstrap.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/xt8/xt8-bootstrap.sh); see [ASUS ZenWiFi XT8](ASUS-ZenWiFi-XT8-router).
 
 ### Step 5. The node firewall
 
-**If you also have a host firewall on the Homebridge node:** it must accept traffic from the IoT network, or the devices' replies are dropped at the node. [`files/firewall/k3s-firewall.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/firewall/k3s-firewall.sh) allows `192.168.101.0/24` (it is inside the allowed `192.168.0.0/16`, and there is an explicit rule on the Homebridge node as well). See [Node firewall](Node-firewall).
+**If you also have a host firewall on the Homebridge node:** it must accept traffic from the IoT network, or the devices' replies are dropped at the node. [`files/firewall/k3s-firewall.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/firewall/k3s-firewall.sh) allows `192.168.101.0/24` (it is inside the allowed `192.168.0.0/16`, and there is an explicit rule on the Homebridge node as well). See [Node firewall](Node-firewall).
 
 ## Check it
 
@@ -170,4 +170,4 @@ Remove the devices from `manualDevices` (or uninstall the plugin), and remove th
 
 ---
 
-*This page is generated from [`docs/apps/homebridge-kasa-across-networks.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/apps/homebridge-kasa-across-networks.md). Edit it there, not here.*
+*This page is generated from [`docs/apps/homebridge-kasa-across-networks.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/apps/homebridge-kasa-across-networks.md). Edit it there, not here.*

@@ -115,4 +115,4 @@ If you are short of time, read these first. Each was a real, hard-to-find fault.
 
 ---
 
-*This page is generated from [`docs/start-here/overview.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/start-here/overview.md). Edit it there, not here.*
+*This page is generated from [`docs/start-here/overview.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/start-here/overview.md). Edit it there, not here.*

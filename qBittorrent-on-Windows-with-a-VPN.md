@@ -303,7 +303,7 @@ The signed-in user session used in the build is simpler; it needs automatic sign
 
 ## Check it
 
-**Run on: torrent-pc**, in PowerShell, as the user that runs qBittorrent. Copy [`files/media/qbit-check.ps1`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/media/qbit-check.ps1) to the PC first.
+**Run on: torrent-pc**, in PowerShell, as the user that runs qBittorrent. Copy [`files/media/qbit-check.ps1`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/media/qbit-check.ps1) to the PC first.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\qbit-check.ps1 -VpnAdapter "ProtonVPN" -SavePath "M:\Downloads" -MediaServer 192.168.50.2
@@ -418,4 +418,4 @@ To remove the mapped drive: `net use M: /delete`, and delete the credential for 
 
 ---
 
-*This page is generated from [`docs/media/qbittorrent-windows-vpn.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/media/qbittorrent-windows-vpn.md). Edit it there, not here.*
+*This page is generated from [`docs/media/qbittorrent-windows-vpn.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/media/qbittorrent-windows-vpn.md). Edit it there, not here.*

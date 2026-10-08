@@ -39,7 +39,7 @@ Decide or gather these:
 | Reboot time | Wednesday 03:30 | Cron format `30 3 * * 3` |
 | Which port is the uplink | a LAN port | See [The switch page and the uplink port](#the-switch-page-and-the-uplink-port) |
 
-The four address values have defaults at the top of [`files/archer-a7/a7-ap-setup.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/archer-a7/a7-ap-setup.sh) (`A7_IP`, `A7_IP6`, `GATEWAY`, `PIHOLE4`). If yours differ, either edit them there or set them as environment variables in front of the command, for example `A7_IP=192.168.1.3 GATEWAY=192.168.1.1 PIHOLE4=192.168.1.11 A7_IP6=fd00:aaaa:bbbb:1::3/64 sh /tmp/a7-ap-setup.sh`. The reboot time is overridden the same way with `REBOOT_AT`.
+The four address values have defaults at the top of [`files/archer-a7/a7-ap-setup.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/archer-a7/a7-ap-setup.sh) (`A7_IP`, `A7_IP6`, `GATEWAY`, `PIHOLE4`). If yours differ, either edit them there or set them as environment variables in front of the command, for example `A7_IP=192.168.1.3 GATEWAY=192.168.1.1 PIHOLE4=192.168.1.11 A7_IP6=fd00:aaaa:bbbb:1::3/64 sh /tmp/a7-ap-setup.sh`. The reboot time is overridden the same way with `REBOOT_AT`.
 
 If the device already runs OpenWrt and you have a backup of it, use the restore path in Step 1 and skip the rest.
 
@@ -142,7 +142,7 @@ Run the backup script in [Back up the settings](#back-up-the-settings) now, and 
 
 ## What the setup script sets
 
-[`files/archer-a7/a7-ap-setup.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/archer-a7/a7-ap-setup.sh), in order:
+[`files/archer-a7/a7-ap-setup.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/archer-a7/a7-ap-setup.sh), in order:
 
 | Setting | Value | Why |
 | --- | --- | --- |
@@ -189,7 +189,7 @@ There are two workable layouts. Know which one you have, because the port you ca
 
 Either is fine. The trap is mixing them up:
 
-> **Pitfall:** `UPLINK_PORT` for [`a7-iot-ssid.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/archer-a7/a7-iot-ssid.sh) must be the port that is actually cabled towards the router. `UPLINK_PORT=1` (WAN) is only right if the WAN port has been merged into VLAN 1. After a rebuild with `a7-ap-setup.sh` alone the uplink is a LAN port, and the value is that port's number instead. Read the Switch page before you choose.
+> **Pitfall:** `UPLINK_PORT` for [`a7-iot-ssid.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/archer-a7/a7-iot-ssid.sh) must be the port that is actually cabled towards the router. `UPLINK_PORT=1` (WAN) is only right if the WAN port has been merged into VLAN 1. After a rebuild with `a7-ap-setup.sh` alone the uplink is a LAN port, and the value is that port's number instead. Read the Switch page before you choose.
 
 > **Pitfall:** The **Port status** row on the Switch page can read "no link" on every port while the page shows REFRESHING. That is a display artefact, not a fault. Wait for the refresh, or trust the fact that you reached the page over one of those ports.
 
@@ -223,7 +223,7 @@ crontab -l
 
 ## Back up the settings
 
-[`files/archer-a7/a7-backup.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/archer-a7/a7-backup.sh) pulls a settings backup off the AP onto your computer and checks it.
+[`files/archer-a7/a7-backup.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/archer-a7/a7-backup.sh) pulls a settings backup off the AP onto your computer and checks it.
 
 **Run on: your computer**, from the root of this repo.
 
@@ -279,7 +279,7 @@ Restore: [Step 1](#step-1-restore-from-a-backup-if-you-have-one).
 
 The AP can broadcast your router's isolated guest/IoT network as a second 2.4 GHz SSID, so IoT devices near it have a closer access point. In short: the router sends that network down the cable as a tagged VLAN (501 on the tested ASUS firmware); the AP takes the VLAN off its uplink port, bridges it to a new SSID with client isolation, and takes no address on it. The router stays the gateway and DHCP server for that network.
 
-The whole procedure, by LuCI and by script ([`files/archer-a7/a7-iot-ssid.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/archer-a7/a7-iot-ssid.sh)), is on [Isolated IoT network](Isolated-IoT-network). Run it after the setup on this page, and take a new backup afterwards.
+The whole procedure, by LuCI and by script ([`files/archer-a7/a7-iot-ssid.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/archer-a7/a7-iot-ssid.sh)), is on [Isolated IoT network](Isolated-IoT-network). Run it after the setup on this page, and take a new backup afterwards.
 
 ## If you also have other access points
 
@@ -383,4 +383,4 @@ The exact factory and sysupgrade image names for the Archer A7 v5, how to check 
 
 ---
 
-*This page is generated from [`docs/hardware/tp-link-archer-a7-openwrt.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/hardware/tp-link-archer-a7-openwrt.md). Edit it there, not here.*
+*This page is generated from [`docs/hardware/tp-link-archer-a7-openwrt.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/hardware/tp-link-archer-a7-openwrt.md). Edit it there, not here.*

@@ -48,7 +48,7 @@ Pass: `1`, and an 11-digit value matching your day and time.
 
 ### Step 2. Weekly reboot: AiMesh node
 
-The node has no web UI of its own, so the schedule is set over SSH by [xt8-node-setup.sh](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/xt8/node/xt8-node-setup.sh). Full explanation: [ASUS AiMesh node](ASUS-AiMesh-node).
+The node has no web UI of its own, so the schedule is set over SSH by [xt8-node-setup.sh](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/xt8/node/xt8-node-setup.sh). Full explanation: [ASUS AiMesh node](ASUS-AiMesh-node).
 
 **Run on: your computer**, from the root of this repo
 
@@ -79,7 +79,7 @@ Pass: one line ending `#WeeklyReboot#`.
 
 ### Step 3. Weekly reboot: OpenWrt access point
 
-[a7-ap-setup.sh](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/archer-a7/a7-ap-setup.sh) sets this during setup. To add it to a running AP, use LuCI: **System → Scheduled Tasks**, one line:
+[a7-ap-setup.sh](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/archer-a7/a7-ap-setup.sh) sets this during setup. To add it to a running AP, use LuCI: **System → Scheduled Tasks**, one line:
 
 ```sh
 30 3 * * 3 sleep 70 && touch /etc/banner && reboot
@@ -141,7 +141,7 @@ The stock-firmware AP ([TP-Link Archer AX21](Archer-AX21-access-point)) has no S
 
 1. Run the backup script.
 2. Flash through LuCI: **System → Backup / Flash Firmware**. Keep settings if the release notes allow it.
-3. If the AP comes back at `192.168.1.1` in routing mode, settings were not kept. Restore the backup in LuCI, or run [a7-ap-setup.sh](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/archer-a7/a7-ap-setup.sh) and [a7-iot-ssid.sh](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/archer-a7/a7-iot-ssid.sh) again ([TP-Link Archer A7 on OpenWrt](Archer-A7-on-OpenWrt)).
+3. If the AP comes back at `192.168.1.1` in routing mode, settings were not kept. Restore the backup in LuCI, or run [a7-ap-setup.sh](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/archer-a7/a7-ap-setup.sh) and [a7-iot-ssid.sh](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/archer-a7/a7-iot-ssid.sh) again ([TP-Link Archer A7 on OpenWrt](Archer-A7-on-OpenWrt)).
 4. Check `crontab -l` still shows the reboot line and `ip -6 addr show br-lan` shows an `fd00:` address.
 5. Take a new backup.
 
@@ -292,7 +292,7 @@ logger "rotation test"; sleep 2; ls -la /opt/var/log/messages*
 | No `RTR-ADVERT` lines at all | A `quiet-ra` line is in `/jffs/scripts/dnsmasq.postconf` | Comment it out, `service restart_dnsmasq` |
 | `DHCPSOLICIT(br0)` repeating with no reply | A device wants DHCPv6; the router only does SLAAC | None |
 
-> **Pitfall:** compare the live `/jffs/scripts/dnsmasq.postconf` with [the repo copy](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/xt8/jffs-scripts/dnsmasq.postconf) now and then. On the test router the live file had grown extra lines (including `quiet-ra`) that the repo copy never contained, written by something else.
+> **Pitfall:** compare the live `/jffs/scripts/dnsmasq.postconf` with [the repo copy](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/xt8/jffs-scripts/dnsmasq.postconf) now and then. On the test router the live file had grown extra lines (including `quiet-ra`) that the repo copy never contained, written by something else.
 
 The AiMesh node has no USB drive and no Scribe. Its log lives in memory, limits its own size and is lost at every reboot. There is nothing to rotate.
 
@@ -478,4 +478,4 @@ Anything else: [Troubleshooting](Troubleshooting).
 
 ---
 
-*This page is generated from [`docs/operations/maintenance.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/operations/maintenance.md). Edit it there, not here.*
+*This page is generated from [`docs/operations/maintenance.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/operations/maintenance.md). Edit it there, not here.*

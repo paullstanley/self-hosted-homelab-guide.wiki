@@ -11,7 +11,7 @@ Example addresses and names are explained in [Conventions](Conventions); substit
 | **Time** | About an hour |
 | **You need first** | A working k3s cluster to join: [Highly available k3s](HA-k3s-cluster). If you want the VM to join through the floating API address, also [Load balancers](Load-balancers) (kube-vip step) |
 
-**How much of this page is proven.** The k3s settings, the node name, the addresses and every pitfall are from a VM that ran as a cluster member. The VM-creation commands in Steps 1 to 3 and the VM definition file [k3s-vm.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/k3s/lima/k3s-vm.yaml) were **reconstructed** from Lima's documentation after the fact; the commands originally used were not kept, and the reconstruction has never been run. Those parts are marked "Not verified" below.
+**How much of this page is proven.** The k3s settings, the node name, the addresses and every pitfall are from a VM that ran as a cluster member. The VM-creation commands in Steps 1 to 3 and the VM definition file [k3s-vm.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/k3s/lima/k3s-vm.yaml) were **reconstructed** from Lima's documentation after the fact; the commands originally used were not kept, and the reconstruction has never been run. Those parts are marked "Not verified" below.
 
 ## How it works
 
@@ -92,7 +92,7 @@ sudo install -o root -g wheel -m 644 /tmp/etc_sudoers.d_lima /private/etc/sudoer
 
 ### Step 3. Create and start the VM
 
-The VM definition is [files/k3s/lima/k3s-vm.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/k3s/lima/k3s-vm.yaml). What it sets:
+The VM definition is [files/k3s/lima/k3s-vm.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/k3s/lima/k3s-vm.yaml). What it sets:
 
 | Setting | Value | Why |
 | --- | --- | --- |
@@ -140,7 +140,7 @@ The VM's IPv6 address is generated automatically from the same MAC (for the exam
 
 ### Step 5. Join the cluster as a server
 
-Edit a copy of [files/k3s/config/server-4.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/k3s/config/server-4.yaml). Replace `<K3S_TOKEN>` with the cluster's join token and set both halves of `node-ip` to the addresses you saw in Step 3.
+Edit a copy of [files/k3s/config/server-4.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/k3s/config/server-4.yaml). Replace `<K3S_TOKEN>` with the cluster's join token and set both halves of `node-ip` to the addresses you saw in Step 3.
 
 **Run on: inside the VM.**
 
@@ -309,4 +309,4 @@ sudo pmset -a disablesleep 0
 
 ---
 
-*This page is generated from [`docs/hardware/mac-lima-vm.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/hardware/mac-lima-vm.md). Edit it there, not here.*
+*This page is generated from [`docs/hardware/mac-lima-vm.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/hardware/mac-lima-vm.md). Edit it there, not here.*

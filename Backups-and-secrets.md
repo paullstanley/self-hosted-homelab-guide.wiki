@@ -59,11 +59,11 @@ Take all three. Details of the router setup: [ASUS ZenWiFi XT8](ASUS-ZenWiFi-XT8
 
 > **Pitfall:** the USB drive also holds the add-ons and the log. If the router log shows `usb 3-1: device descriptor read/64, error -110`, the drive is timing out. Back it up and replace it if the message repeats.
 
-The AiMesh node needs no backup. Its only local setting is the weekly reboot, which [xt8-node-setup.sh](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/xt8/node/xt8-node-setup.sh) puts back ([ASUS AiMesh node](ASUS-AiMesh-node)).
+The AiMesh node needs no backup. Its only local setting is the weekly reboot, which [xt8-node-setup.sh](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/xt8/node/xt8-node-setup.sh) puts back ([ASUS AiMesh node](ASUS-AiMesh-node)).
 
 ### Step 2. OpenWrt access point (Archer A7)
 
-One script, run by hand after every change to the AP: [a7-backup.sh](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/archer-a7/a7-backup.sh).
+One script, run by hand after every change to the AP: [a7-backup.sh](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/archer-a7/a7-backup.sh).
 
 **Run on: your computer**, from the root of this repo
 
@@ -135,7 +135,7 @@ Restore is described in [k3s HA cluster](HA-k3s-cluster).
 
 A snapshot restores the cluster; it does not tell you whether the live cluster still matches the files in this repo. For that, export the live settings as text and compare.
 
-The helper script [`files/scripts/export-live-config.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/scripts/export-live-config.sh) does this in one go (`bash files/scripts/export-live-config.sh` on server-1, from the root of this repo) and replaces tokens and passwords with placeholders before writing anything. The commands below are the core of it, if you would rather run them by hand. Both only read, and change nothing on the cluster.
+The helper script [`files/scripts/export-live-config.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/scripts/export-live-config.sh) does this in one go (`bash files/scripts/export-live-config.sh` on server-1, from the root of this repo) and replaces tokens and passwords with placeholders before writing anything. The commands below are the core of it, if you would rather run them by hand. Both only read, and change nothing on the cluster.
 
 **Run on: server-1**
 
@@ -178,7 +178,7 @@ diff <(grep -v '^#' files/pihole/values.yaml) "$OUT/helm-values-pihole-pihole.ya
 
 ### Step 6. Pi-hole
 
-Pi-hole in this build keeps nothing on disk. Its whole configuration is [values.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/pihole/values.yaml), and its statistics reset whenever a pod restarts. So:
+Pi-hole in this build keeps nothing on disk. Its whole configuration is [values.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/pihole/values.yaml), and its statistics reset whenever a pod restarts. So:
 
 - There is nothing to back up beyond the values file, which is already in the repo.
 - A change made in the Pi-hole web UI is lost when that pod restarts and never reaches the other pods. Make changes in the values file.
@@ -269,7 +269,7 @@ Every one of these appears in the repo only as a `<PLACEHOLDER>` or not at all.
 
 | Secret | Placeholder | Used in |
 | --- | --- | --- |
-| k3s join token | `<K3S_TOKEN>` | `/etc/rancher/k3s/config.yaml` on `server-2`, `server-3` and `server-4` ([config files](https://github.com/paullstanley/homelab-k3s-public/tree/main/files/k3s/config)) |
+| k3s join token | `<K3S_TOKEN>` | `/etc/rancher/k3s/config.yaml` on `server-2`, `server-3` and `server-4` ([config files](https://github.com/paullstanley/self-hosted-homelab-guide/tree/main/files/k3s/config)) |
 | Pi-hole admin password | `<PIHOLE_ADMIN_PASSWORD>` | Kubernetes Secret `pihole-admin` in namespace `pihole` |
 | TP-Link / Kasa account | `<KASA_ACCOUNT_EMAIL>`, `<KASA_ACCOUNT_PASSWORD>` | Homebridge Kasa plugin |
 | Axis camera login | `<AXIS_USER>`, `<AXIS_PASSWORD>` | Homebridge camera plugin (`source` lines) |
@@ -280,7 +280,7 @@ Every one of these appears in the repo only as a `<PLACEHOLDER>` or not at all.
 | Cloudflare account login | | Cloudflare dashboard |
 | Router admin password, Wi-Fi keys (`<WIFI_PASSWORD>`), IoT Wi-Fi key | | Router GUI; also inside the `.CFG` and the OpenWrt backup |
 | OpenWrt AP root password, stock AP admin password | | Each AP |
-| Sonarr API key | `<SONARR_API_KEY>` | Seerr; Prowlarr if used; read from `~/.config/Sonarr/config.xml` by [`media-health.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/media/media-health.sh), never printed |
+| Sonarr API key | `<SONARR_API_KEY>` | Seerr; Prowlarr if used; read from `~/.config/Sonarr/config.xml` by [`media-health.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/media/media-health.sh), never printed |
 | Radarr API key | `<RADARR_API_KEY>` | Seerr; Prowlarr if used; Radarr's `config.xml` |
 | Jackett API key and admin password | `<JACKETT_API_KEY>`, `<JACKETT_ADMIN_PASSWORD>` | The Torznab indexer entries in Sonarr and Radarr; `ServerConfig.json` |
 | Plex token | `<PLEX_TOKEN>` | The Plex Connect entries in Sonarr and Radarr, Seerr; stored in the Plex preferences plist as `PlexOnlineToken` |
@@ -310,7 +310,7 @@ The repo's `.gitignore` contains these patterns:
 
 Also never commit, even though no pattern catches them:
 
-- A Helm values file with a real password in it. Put passwords in a Kubernetes Secret and reference the Secret, as [values.yaml](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/pihole/values.yaml) does for Pi-hole.
+- A Helm values file with a real password in it. Put passwords in a Kubernetes Secret and reference the Secret, as [values.yaml](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/pihole/values.yaml) does for Pi-hole.
 - A Homebridge `config.json` or backup archive.
 - An etcd snapshot.
 - Any media app config or backup: Sonarr's and Radarr's `config.xml` (holds the API key), Jackett's `ServerConfig.json`, Plex's `Preferences.xml` (the Linux form of its settings) or `com.plexapp.plexmediaserver.plist` (macOS), qBittorrent's `qBittorrent.ini`, and the Sonarr or Radarr backup zips.
@@ -403,4 +403,4 @@ A homelab repo is useful to others, and it describes your home in detail. Before
 
 ---
 
-*This page is generated from [`docs/operations/backups-and-secrets.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/operations/backups-and-secrets.md). Edit it there, not here.*
+*This page is generated from [`docs/operations/backups-and-secrets.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/operations/backups-and-secrets.md). Edit it there, not here.*

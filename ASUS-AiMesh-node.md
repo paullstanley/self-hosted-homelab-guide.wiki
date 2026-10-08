@@ -22,7 +22,7 @@ Facts that shape everything below:
 - It has no USB drive in this setup, so no Entware (the add-on package manager) and no Scribe. Its log lives in memory, limits its own size, and is lost at every reboot.
 - `cru` jobs are lost at reboot. The file `/jffs/scripts/services-start` runs at every boot and can add them back, but only if the nvram value `jffs2_scripts` is `1`. On the main router you tick a box for that; on a node there is no box.
 
-The script [`files/xt8/node/xt8-node-setup.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/xt8/node/xt8-node-setup.sh) runs on your computer, logs in to the node once, and does the work there in a single SSH session.
+The script [`files/xt8/node/xt8-node-setup.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/xt8/node/xt8-node-setup.sh) runs on your computer, logs in to the node once, and does the work there in a single SSH session.
 
 ## Before you start
 
@@ -95,7 +95,7 @@ What the script does on the node:
 | `cru d WeeklyReboot`, then the same `cru a` once | So the job exists now, without a reboot |
 | Prints the hostname, `jffs2_scripts`, the cron line and the file | So you can see the result |
 
-It is safe to run again. A reference copy of the resulting file is [`files/xt8/node/services-start`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/xt8/node/services-start).
+It is safe to run again. A reference copy of the resulting file is [`files/xt8/node/services-start`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/xt8/node/services-start).
 
 ## Check it
 
@@ -163,4 +163,4 @@ The last command must print no `WeeklyReboot` line. `jffs2_scripts` can stay at 
 
 ---
 
-*This page is generated from [`docs/hardware/asus-aimesh-node.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/hardware/asus-aimesh-node.md). Edit it there, not here.*
+*This page is generated from [`docs/hardware/asus-aimesh-node.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/hardware/asus-aimesh-node.md). Edit it there, not here.*

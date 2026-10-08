@@ -159,7 +159,7 @@ With DoT selected the page shows a yellow warning: the DHCP server hands out a D
 
 The router's own lookups, and those of the "Router"-rule devices, then leave unencrypted on port 53.
 
-**Tell the bootstrap script which one you chose.** At the top of [`xt8-bootstrap.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/xt8/xt8-bootstrap.sh), `WAN_DNS` and `WAN_DNS2` are the two servers and `WAN_DOT` is `1` for Option A or `0` for Option B. The script sets the plain server fields either way. It does **not** switch DoT on; do that in the GUI. `verify` then checks whichever you declared: with `WAN_DOT=1`, that DoT is on, `stubby` is running and both servers are in the DoT list; with `WAN_DOT=0`, that dnsmasq's upstream is exactly those servers.
+**Tell the bootstrap script which one you chose.** At the top of [`xt8-bootstrap.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/xt8/xt8-bootstrap.sh), `WAN_DNS` and `WAN_DNS2` are the two servers and `WAN_DOT` is `1` for Option A or `0` for Option B. The script sets the plain server fields either way. It does **not** switch DoT on; do that in the GUI. `verify` then checks whichever you declared: with `WAN_DOT=1`, that DoT is on, `stubby` is running and both servers are in the DoT list; with `WAN_DOT=0`, that dnsmasq's upstream is exactly those servers.
 
 > **Checked on GNUton Asuswrt-Merlin 3004.388.10_2:** with DoT on, `nvram get dnspriv_enable` prints `1` and `nvram get dnspriv_rulelist` prints `<1.1.1.1>>cloudflare-dns.com><1.0.0.1>>cloudflare-dns.com>` (one `<address>port>hostname>fingerprint>` group per server, empty fields left empty). The `verify` checks read exactly these. If you export settings with a filter that drops keys containing `priv`, these two disappear from the export; that does not mean they are unset.
 
@@ -278,4 +278,4 @@ To go back to a plain setup where the router answers DNS: set LAN > DHCP Server 
 
 ---
 
-*This page is generated from [`docs/network/dns-design.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/network/dns-design.md). Edit it there, not here.*
+*This page is generated from [`docs/network/dns-design.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/network/dns-design.md). Edit it there, not here.*

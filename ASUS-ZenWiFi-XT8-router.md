@@ -16,7 +16,7 @@ Example addresses and names are explained in [Conventions](Conventions); substit
 The rebuild has three parts:
 
 1. **GUI settings**, entered by hand (or restored from a saved `.CFG` file).
-2. **The bootstrap script**, [`files/xt8/xt8-bootstrap.sh`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/xt8/xt8-bootstrap.sh). It writes hook scripts into `/jffs/scripts/` (JFFS is the router's small persistent flash partition; Merlin runs scripts there at set moments), sets the nvram values (nvram is where the firmware stores its settings) that are safe to script, restarts the affected services, and checks the result.
+2. **The bootstrap script**, [`files/xt8/xt8-bootstrap.sh`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/files/xt8/xt8-bootstrap.sh). It writes hook scripts into `/jffs/scripts/` (JFFS is the router's small persistent flash partition; Merlin runs scripts there at set moments), sets the nvram values (nvram is where the firmware stores its settings) that are safe to script, restarts the affected services, and checks the result.
 3. **Per-device lists**: the DNS Director client list and the DHCP reservations, restored from a backup or typed in again.
 
 Four ideas explain most of the settings:
@@ -291,7 +291,7 @@ Pi-hole over IPv6 is tested from a client, not from the router: the router's own
 
 ## What each installed script does
 
-Reference copies are in [`files/xt8/jffs-scripts/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/files/xt8/jffs-scripts). Do not copy them to the router by hand; run the bootstrap script, which also keeps other add-ons' lines in the shared files. On a real router `firewall-start` also has a Skynet line outside the marked block.
+Reference copies are in [`files/xt8/jffs-scripts/`](https://github.com/paullstanley/self-hosted-homelab-guide/tree/main/files/xt8/jffs-scripts). Do not copy them to the router by hand; run the bootstrap script, which also keeps other add-ons' lines in the shared files. On a real router `firewall-start` also has a Skynet line outside the marked block.
 
 | File | Runs when | What it does |
 | --- | --- | --- |
@@ -447,4 +447,4 @@ Where the GNUton firmware for the RT-AX95Q comes from, the exact file name, how 
 
 ---
 
-*This page is generated from [`docs/hardware/asus-zenwifi-xt8.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/hardware/asus-zenwifi-xt8.md). Edit it there, not here.*
+*This page is generated from [`docs/hardware/asus-zenwifi-xt8.md`](https://github.com/paullstanley/self-hosted-homelab-guide/blob/main/docs/hardware/asus-zenwifi-xt8.md). Edit it there, not here.*
