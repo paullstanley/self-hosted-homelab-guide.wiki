@@ -37,6 +37,7 @@ The guides are **modular**. Each page stands on its own: if you only own one of 
 | Axis or Wyze cameras in the Home app | [Cameras](Homebridge-cameras) |
 | A request app reachable from outside without opening a port | [Seerr behind a Cloudflare tunnel](Seerr-and-Cloudflare-tunnel) |
 | A media library that fills itself: requests become downloads that land in Plex, named and sorted | [Media stack overview](Media-stack-overview), then [Plex Media Server](Plex-Media-Server), [Sonarr and Radarr](Sonarr-and-Radarr), [Jackett and Prowlarr](Jackett-and-Prowlarr) |
+| Indexers that fail with "Challenge detected but FlareSolverr is not configured" working again (Cloudflare browser checks only, not captchas) | [FlareSolverr for Jackett and Prowlarr](FlareSolverr-for-Jackett-and-Prowlarr) |
 | A download client on its own PC, with torrent traffic forced through a VPN | [qBittorrent on Windows behind a VPN](qBittorrent-on-Windows-with-a-VPN) |
 | Home names working on a laptop with a corporate VPN | [Client devices](Client-devices) |
 | To understand what your router log is telling you | [Router logging](Router-logging) |
@@ -68,7 +69,7 @@ The short version is below. The full version, with downloads, flashing, first bo
 | 6 | DNS for the house | [Pi-hole](Pi-hole-on-k3s), then point the router at it: [DNS design](DNS-design) |
 | 7 | Optional fourth server | [Mac in a Lima VM](Mac-in-a-Lima-VM) |
 | 8 | Apps | [Homebridge](Homebridge-on-k3s), [Kasa](Kasa-across-networks), [Cameras](Homebridge-cameras), [Seerr](Seerr-and-Cloudflare-tunnel) |
-| 9 | Optional media server (a Mac and a Windows PC outside the cluster) | [Media stack overview](Media-stack-overview), [Plex](Plex-Media-Server), [qBittorrent behind a VPN](qBittorrent-on-Windows-with-a-VPN), [Jackett and Prowlarr](Jackett-and-Prowlarr), [Sonarr and Radarr](Sonarr-and-Radarr) |
+| 9 | Optional media server (a Mac and a Windows PC outside the cluster) | [Media stack overview](Media-stack-overview), [Plex](Plex-Media-Server), [qBittorrent behind a VPN](qBittorrent-on-Windows-with-a-VPN), [Jackett and Prowlarr](Jackett-and-Prowlarr), optionally [FlareSolverr](FlareSolverr-for-Jackett-and-Prowlarr), [Sonarr and Radarr](Sonarr-and-Radarr) |
 | 10 | Optional hardening | [Node firewall](Node-firewall) |
 | 11 | Tidy up addresses and names | [Address plan](Address-plan) |
 | 12 | Prove it, back it up | [Verification](Verification), [Backups and secrets](Backups-and-secrets) |
@@ -99,8 +100,8 @@ Two labels matter:
 
 | Folder | Contents |
 | --- | --- |
-| [`docs/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/docs) | The guides: `start-here`, `hardware`, `network`, `kubernetes`, `apps` (including the media stack pages), `operations` |
-| [`files/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/files) | Working configuration files and scripts the guides use: router scripts, access point scripts, k3s configs, Helm values, MetalLB, Traefik, the node firewall, and the media stack health checks in [`files/media/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/files/media) |
+| [`docs/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/docs) | The guides: `start-here`, `hardware`, `network`, `kubernetes`, `apps` (apps on the cluster and client devices), `media` (the optional media server: Plex, Sonarr, Radarr, Jackett or Prowlarr, FlareSolverr, qBittorrent), `operations` |
+| [`files/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/files) | Working configuration files and scripts the guides use: router scripts, access point scripts, k3s configs, Helm values, MetalLB, Traefik, the node firewall, the media stack health checks in [`files/media/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/files/media), and the FlareSolverr manifest for the cluster in [`files/flaresolverr/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/files/flaresolverr) |
 | [`extras/`](https://github.com/paullstanley/homelab-k3s-public/tree/main/extras) | Older generic templates (Portainer, Flame, Homarr, code-server, cert-manager issuers, example Ingresses). Not part of the build described here and not maintained |
 
 The same guides are also published on this repository's **Wiki** tab, with a sidebar. The wiki is generated from `docs/` by [`files/scripts/build-wiki.py`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/scripts/build-wiki.py); edit the files in `docs/`, never the wiki pages.

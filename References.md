@@ -213,6 +213,39 @@ Every external document cited by the guides, grouped by the page that cites it. 
 - [homebridge-plugins/homebridge-resideo](https://github.com/homebridge-plugins/homebridge-resideo): the Resideo plugin; needs a free Resideo developer account.
 - [jfarmer08/homebridge-wyze-smart-home](https://github.com/jfarmer08/homebridge-wyze-smart-home): the Wyze plugin and its required API key and key ID fields.
 
+### [Pi-hole on k3s: three replicas behind one address](Pi-hole-on-k3s)
+
+- [MoJo2600/pihole-kubernetes](https://github.com/MoJo2600/pihole-kubernetes): the Helm chart used here, with its values reference.
+- [Pi-hole Docker configuration](https://docs.pi-hole.net/docker/configuration/): how `FTLCONF_` environment variables map to Pi-hole v6 settings.
+- [MetalLB usage](https://metallb.io/usage/): requesting specific addresses, IP address sharing between Services, and what `externalTrafficPolicy` does in layer 2 mode.
+- [Kubernetes: Pod topology spread constraints](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/): `maxSkew`, `whenUnsatisfiable` and `matchLabelKeys`.
+- [Traefik: Kubernetes Ingress routing configuration](https://doc.traefik.io/traefik/reference/routing-configuration/kubernetes/ingress/): the sticky-cookie Service annotations and the `router.middlewares` Ingress annotation.
+- [Cloudflare changelog: cloudflared proxy-dns command will be removed starting February 2, 2026](https://developers.cloudflare.com/changelog/post/2025-11-11-cloudflared-proxy-dns/): why the sidecar image is pinned.
+- [Pi-hole forum: Pi-hole not working after updating cloudflared](https://discourse.pi-hole.net/t/pi-hole-not-working-after-updating-cloudflared/85149): the same removal seen on a plain install, with dnscrypt-proxy and Unbound as replacements.
+
+### [Seerr behind a Cloudflare tunnel through Traefik](Seerr-and-Cloudflare-tunnel)
+
+- [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/): overview of tunnels and the `cloudflared` connector.
+- [Cloudflare Tunnel: routing to a tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/routing-to-tunnel/): publishing an application under a public host name and the DNS record behind it.
+- [Cloudflare: run cloudflared as a service on Linux](https://developers.cloudflare.com/tunnel/advanced/local-management/as-a-service/linux/): `cloudflared service install` and managing the systemd service.
+- [Cloudflare Tunnel: Kubernetes deployment guide](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/deployment-guides/kubernetes/): running the connector inside a cluster.
+- [Seerr documentation](https://docs.seerr.dev/): installation, setup wizard and settings.
+- [seerr-team/seerr](https://github.com/seerr-team/seerr): source, container image and the project's own chart directory.
+- [Traefik: Kubernetes Ingress routing configuration](https://doc.traefik.io/traefik/reference/routing-configuration/kubernetes/ingress/): how Traefik turns an Ingress into a route.
+- [K3s: Volumes and storage](https://docs.k3s.io/add-ons/storage): the local-path provisioner and the folder backed up above.
+
+## Media
+
+### [FlareSolverr for Jackett and Prowlarr](FlareSolverr-for-Jackett-and-Prowlarr)
+
+- [FlareSolverr on GitHub (README)](https://github.com/FlareSolverr/FlareSolverr): how it works, images and architectures, binaries, running from source, environment variables, the `/v1` API, the captcha-solver status and the security warning.
+- [FlareSolverr releases](https://github.com/FlareSolverr/FlareSolverr/releases): release tags to pin, and the v3.4.4 Linux binary note.
+- [FlareSolverr issue #24](https://github.com/FlareSolverr/FlareSolverr/issues/24) and [issue #31](https://github.com/FlareSolverr/FlareSolverr/issues/31): the captcha issues Jackett's troubleshooting page points to.
+- [Jackett README: configuring FlareSolverr](https://github.com/Jackett/Jackett#configuring-flaresolverr): the API URL and Max Timeout settings.
+- [Jackett troubleshooting: Error connecting to FlareSolverr server](https://github.com/Jackett/Jackett/wiki/Troubleshooting#error-connecting-to-flaresolverr-server): every FlareSolverr error message, URL forms, captcha and cookie problems, timeouts.
+- [Prowlarr settings: indexer proxies (Servarr wiki)](https://wiki.servarr.com/prowlarr/settings#indexer-proxies): the FlareSolverr proxy fields and how tags select indexers.
+- [MetalLB usage](https://metallb.io/usage/): requesting a specific address with the `metallb.io/loadBalancerIPs` annotation.
+
 ### [Jackett and Prowlarr: indexers for Sonarr and Radarr on a Mac](Jackett-and-Prowlarr)
 
 - [Jackett on GitHub (README)](https://github.com/Jackett/Jackett): macOS requirements and service install, ports, the "all" endpoint and its limits, FlareSolverr, command-line options.
@@ -234,16 +267,6 @@ Every external document cited by the guides, grouped by the page that cites it. 
 - [Sonarr System (health checks)](https://wiki.servarr.com/sonarr/system): the health messages for download clients and remote path mappings.
 - [Rafael Magalhaes: Home media server with Plex, Sonarr, Radarr, qBittorrent and Overseerr](https://dev.to/rafaelmagalhaes/home-media-server-with-plex-sonarr-radarr-qbitorrent-and-overseerr-2a84): a native Windows build on one PC (also on [Medium](https://medium.com/@rafaelmagalhaes93/home-media-server-with-plex-sonarr-radarr-qbitorrent-and-overseerr-fec90f623777)).
 - [How to setup Plex with Sonarr, Radarr, Jackett, Overseerr and qBitTorrent using Docker](https://gist.github.com/rickklaasboer/b5c159833ff2971fccd32296d8ba2260): a Docker build on Ubuntu with a VPN downloader container and a later hardlinks section. Its author marks it as outdated.
-
-### [Pi-hole on k3s: three replicas behind one address](Pi-hole-on-k3s)
-
-- [MoJo2600/pihole-kubernetes](https://github.com/MoJo2600/pihole-kubernetes): the Helm chart used here, with its values reference.
-- [Pi-hole Docker configuration](https://docs.pi-hole.net/docker/configuration/): how `FTLCONF_` environment variables map to Pi-hole v6 settings.
-- [MetalLB usage](https://metallb.io/usage/): requesting specific addresses, IP address sharing between Services, and what `externalTrafficPolicy` does in layer 2 mode.
-- [Kubernetes: Pod topology spread constraints](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/): `maxSkew`, `whenUnsatisfiable` and `matchLabelKeys`.
-- [Traefik: Kubernetes Ingress routing configuration](https://doc.traefik.io/traefik/reference/routing-configuration/kubernetes/ingress/): the sticky-cookie Service annotations and the `router.middlewares` Ingress annotation.
-- [Cloudflare changelog: cloudflared proxy-dns command will be removed starting February 2, 2026](https://developers.cloudflare.com/changelog/post/2025-11-11-cloudflared-proxy-dns/): why the sidecar image is pinned.
-- [Pi-hole forum: Pi-hole not working after updating cloudflared](https://discourse.pi-hole.net/t/pi-hole-not-working-after-updating-cloudflared/85149): the same removal seen on a plain install, with dnscrypt-proxy and Unbound as replacements.
 
 ### [Plex Media Server on an Intel Mac](Plex-Media-Server)
 
@@ -270,17 +293,6 @@ Every external document cited by the guides, grouped by the page that cites it. 
 - [Proton VPN: port forwarding](https://protonvpn.com/support/port-forwarding): requirements, changing ports, setting the port in qBittorrent.
 - [New-NetFirewallRule (Microsoft Learn)](https://learn.microsoft.com/en-us/powershell/module/netsecurity/new-netfirewallrule): parameters and remote address formats.
 - [Running qBittorrent as a Windows service (community discussion)](https://github.com/qbittorrent/qBittorrent/discussions/17526): NSSM, accounts, mapped drives under services.
-
-### [Seerr behind a Cloudflare tunnel through Traefik](Seerr-and-Cloudflare-tunnel)
-
-- [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/): overview of tunnels and the `cloudflared` connector.
-- [Cloudflare Tunnel: routing to a tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/routing-to-tunnel/): publishing an application under a public host name and the DNS record behind it.
-- [Cloudflare: run cloudflared as a service on Linux](https://developers.cloudflare.com/tunnel/advanced/local-management/as-a-service/linux/): `cloudflared service install` and managing the systemd service.
-- [Cloudflare Tunnel: Kubernetes deployment guide](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/deployment-guides/kubernetes/): running the connector inside a cluster.
-- [Seerr documentation](https://docs.seerr.dev/): installation, setup wizard and settings.
-- [seerr-team/seerr](https://github.com/seerr-team/seerr): source, container image and the project's own chart directory.
-- [Traefik: Kubernetes Ingress routing configuration](https://doc.traefik.io/traefik/reference/routing-configuration/kubernetes/ingress/): how Traefik turns an Ingress into a route.
-- [K3s: Volumes and storage](https://docs.k3s.io/add-ons/storage): the local-path provisioner and the folder backed up above.
 
 ### [Sonarr and Radarr on an Intel Mac](Sonarr-and-Radarr)
 
@@ -358,6 +370,9 @@ Every external document cited by the guides, grouped by the page that cites it. 
 - [Servarr wiki: Radarr FAQ](https://wiki.servarr.com/radarr/faq): Radarr's branches and the v6 changes.
 - [Jackett on GitHub](https://github.com/Jackett/Jackett): macOS requirements, the service install and manual updates.
 - [Prowlarr releases](https://github.com/Prowlarr/Prowlarr/releases): current Prowlarr builds.
+- [FlareSolverr on GitHub](https://github.com/FlareSolverr/FlareSolverr): images, platforms, the captcha-solver status.
+- [FlareSolverr releases](https://github.com/FlareSolverr/FlareSolverr/releases): release tags and the v3.4.4 note.
+- [Jackett troubleshooting: FlareSolverr](https://github.com/Jackett/Jackett/wiki/Troubleshooting#error-connecting-to-flaresolverr-server): updating FlareSolverr as a fix for timeouts.
 - [qBittorrent download](https://www.qbittorrent.org/download): the official installers and the libtorrent choice.
 - [qBittorrent news](https://www.qbittorrent.org/news): release dates, the 5.2.4 Web UI hardening and the Microsoft Store warning.
 - [Proton VPN: Allow LAN connections](https://protonvpn.com/support/lan-connections): the setting the downloader depends on.

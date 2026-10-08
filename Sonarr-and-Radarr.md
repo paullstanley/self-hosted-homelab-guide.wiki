@@ -425,4 +425,4 @@ Media files in the root folders are not touched by any of this.
 
 ---
 
-*This page is generated from [`docs/apps/sonarr-and-radarr.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/apps/sonarr-and-radarr.md). Edit it there, not here.*
+*This page is generated from [`docs/media/sonarr-and-radarr.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/media/sonarr-and-radarr.md). Edit it there, not here.*

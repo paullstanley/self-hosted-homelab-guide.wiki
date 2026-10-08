@@ -33,7 +33,8 @@ Every page uses the same made-up names and addresses, so that commands on differ
 | `192.168.50.10` | | Kubernetes API, floating (kube-vip) |
 | `192.168.50.11` | `fd00:1234:5678:50::11` | Pi-hole (MetalLB) |
 | `192.168.50.12` | | Traefik (MetalLB): every web UI |
-| `192.168.50.13` to `.15` | | Spare MetalLB addresses |
+| `192.168.50.13` | | FlareSolverr (MetalLB), port `8191`, LAN only: [FlareSolverr](FlareSolverr-for-Jackett-and-Prowlarr) |
+| `192.168.50.14` to `.15` | | Spare MetalLB addresses |
 | `192.168.50.16` | | `torrent-pc`, the Windows PC running qBittorrent behind a VPN app |
 | `192.168.50.117` | | AiMesh node (handed out by DHCP; yours will differ) |
 

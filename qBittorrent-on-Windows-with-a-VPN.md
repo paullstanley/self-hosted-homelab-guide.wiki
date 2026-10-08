@@ -418,4 +418,4 @@ To remove the mapped drive: `net use M: /delete`, and delete the credential for 
 
 ---
 
-*This page is generated from [`docs/apps/qbittorrent-windows-vpn.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/apps/qbittorrent-windows-vpn.md). Edit it there, not here.*
+*This page is generated from [`docs/media/qbittorrent-windows-vpn.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/media/qbittorrent-windows-vpn.md). Edit it there, not here.*

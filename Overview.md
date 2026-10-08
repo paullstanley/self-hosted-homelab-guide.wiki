@@ -63,7 +63,7 @@ flowchart TB
 | Pi-hole | DNS and ad-blocking for the house, three copies | [Pi-hole](Pi-hole-on-k3s) |
 | Homebridge | Brings non-HomeKit devices and cameras into Apple Home | [Homebridge](Homebridge-on-k3s) |
 | Seerr | Media request app, reachable from outside through a tunnel | [Seerr](Seerr-and-Cloudflare-tunnel) |
-| Media stack (optional, outside the cluster) | Plex streams the library; Sonarr and Radarr turn requests into downloads and file the results; Jackett or Prowlarr searches the indexers; qBittorrent downloads on a separate Windows PC bound to a VPN. Start with the overview | [Media stack overview](Media-stack-overview), [Plex Media Server](Plex-Media-Server), [Sonarr and Radarr](Sonarr-and-Radarr), [Jackett and Prowlarr](Jackett-and-Prowlarr), [qBittorrent on Windows behind a VPN](qBittorrent-on-Windows-with-a-VPN) |
+| Media stack (optional, outside the cluster) | Plex streams the library; Sonarr and Radarr turn requests into downloads and file the results; Jackett or Prowlarr searches the indexers; qBittorrent downloads on a separate Windows PC bound to a VPN. Start with the overview | [Media stack overview](Media-stack-overview), [Plex Media Server](Plex-Media-Server), [Sonarr and Radarr](Sonarr-and-Radarr), [Jackett and Prowlarr](Jackett-and-Prowlarr), [qBittorrent on Windows behind a VPN](qBittorrent-on-Windows-with-a-VPN). Optional: [FlareSolverr](FlareSolverr-for-Jackett-and-Prowlarr) on the cluster, for indexers behind Cloudflare's browser check |
 
 ## The design decisions, and where each is explained
 
@@ -109,8 +109,8 @@ If you are short of time, read these first. Each was a real, hard-to-find fault.
 | An IoT network | [Isolated IoT network](Isolated-IoT-network), [Kasa across networks](Kasa-across-networks) | Homebridge reaches devices on the LAN directly |
 | A mesh node or extra access points | Those hardware pages | Nothing |
 | The Mac | [Mac in a Lima VM](Mac-in-a-Lima-VM) | Three servers is already a complete highly available cluster |
-| A media server | The five media pages, starting at [Media stack overview](Media-stack-overview) | Seerr has nothing to send requests to; skip it too |
-| A cluster at all | Everything under Kubernetes and Apps, except the media pages, which run outside the cluster | The router, access point, IoT and logging pages still apply |
+| A media server | The media pages, starting at [Media stack overview](Media-stack-overview) | Seerr has nothing to send requests to; skip it too |
+| A cluster at all | Everything under Kubernetes and Apps, except the media pages, which run outside the cluster (FlareSolverr can run on the Mac instead) | The router, access point, IoT and logging pages still apply |
 | ASUS hardware | The two ASUS pages | The ideas in [DNS design](DNS-design) and [Local-only IPv6](Local-only-IPv6) carry over, but the commands are Asuswrt-Merlin specific |
 
 ---

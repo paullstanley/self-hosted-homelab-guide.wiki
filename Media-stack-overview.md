@@ -23,6 +23,7 @@ Example addresses and names are explained in [Conventions](Conventions); substit
 | **Sonarr** | Keeps a list of wanted TV series. Watches the indexers for new episodes, sends them to the downloader, then renames and files the result | Mac `media-1` | [Sonarr and Radarr](Sonarr-and-Radarr) |
 | **Radarr** | The same for films | Mac `media-1` | [Sonarr and Radarr](Sonarr-and-Radarr) |
 | **Jackett** or **Prowlarr** | Indexer managers. They talk to each of your indexers (sites or services that list releases) and offer them to Sonarr and Radarr in one standard format, called Torznab | Mac `media-1` (Jackett) | [Jackett and Prowlarr](Jackett-and-Prowlarr) |
+| **FlareSolverr** (optional) | A helper for Jackett or Prowlarr that gets past Cloudflare's browser checks on some indexers. Not captchas | The k3s cluster, `192.168.50.13:8191` (prepared, not yet applied by the author) | [FlareSolverr](FlareSolverr-for-Jackett-and-Prowlarr) |
 | **qBittorrent** | The download client. Sonarr and Radarr hand it a torrent and a category; it downloads and seeds | Windows PC `torrent-pc`, behind the VPN | [qBittorrent on Windows behind a VPN](qBittorrent-on-Windows-with-a-VPN) |
 | **Seerr** | A request site for the household. A request becomes an entry in Sonarr or Radarr | k3s cluster, published through a Cloudflare tunnel | [Seerr](Seerr-and-Cloudflare-tunnel) |
 
@@ -218,6 +219,8 @@ Follow [qBittorrent on Windows behind a VPN](qBittorrent-on-Windows-with-a-VPN):
 
 Follow [Jackett and Prowlarr](Jackett-and-Prowlarr) and add your indexers.
 
+Optional: if some indexers fail with "Challenge detected but FlareSolverr is not configured", add [FlareSolverr](FlareSolverr-for-Jackett-and-Prowlarr). It solves Cloudflare's browser checks, not captchas.
+
 ### Step 4. Set up Sonarr and Radarr
 
 Follow [Sonarr and Radarr](Sonarr-and-Radarr): root folders, qBittorrent as download client, the remote path mapping, indexers, naming, and the Plex connection.
@@ -304,4 +307,4 @@ By hand, end to end:
 
 ---
 
-*This page is generated from [`docs/apps/media-stack-overview.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/apps/media-stack-overview.md). Edit it there, not here.*
+*This page is generated from [`docs/media/media-stack-overview.md`](https://github.com/paullstanley/homelab-k3s-public/blob/main/docs/media/media-stack-overview.md). Edit it there, not here.*

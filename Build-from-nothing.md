@@ -436,12 +436,12 @@ Each is independent.
 ### Phase 12. Media server (optional)
 
 **Goal:** a request in Seerr becomes a download on the torrent PC and then an item in Plex, without anyone touching a file.
-**Needs:** the Mac `media-1` on `192.168.50.2` with the media volume, the Windows PC `torrent-pc` on `192.168.50.16`, a VPN subscription. Seerr from Phase 11 is optional. None of this runs on the cluster.
+**Needs:** the Mac `media-1` on `192.168.50.2` with the media volume, the Windows PC `torrent-pc` on `192.168.50.16`, a VPN subscription. Seerr from Phase 11 is optional. None of this runs on the cluster, except the optional FlareSolverr in step 4.
 
 1. Read [Media stack overview](Media-stack-overview): how the parts connect, the folder layout on one volume, and the remote path mapping.
 2. [Plex Media Server](Plex-Media-Server): stop the Mac sleeping, make it start after a power cut, create `/Volumes/Media/TV`, `/Volumes/Media/Movies` and `/Volumes/Media/Downloads`, install and claim Plex, add the libraries.
 3. [qBittorrent on Windows behind a VPN](qBittorrent-on-Windows-with-a-VPN): share `/Volumes/Media/Downloads` from the Mac, map it as `M:`, install the VPN app and qBittorrent, bind qBittorrent to the VPN adapter, open the Web UI to the LAN only.
-4. [Jackett and Prowlarr](Jackett-and-Prowlarr): install one of them and add your indexers.
+4. [Jackett and Prowlarr](Jackett-and-Prowlarr): install one of them and add your indexers. Optional: if some indexers fail with "Challenge detected but FlareSolverr is not configured", run [FlareSolverr](FlareSolverr-for-Jackett-and-Prowlarr) on the cluster (`192.168.50.13`) and point Jackett or Prowlarr at it. It does not solve captchas. This is the one media step that uses the cluster.
 5. [Sonarr and Radarr](Sonarr-and-Radarr): root folders, qBittorrent as download client, the remote path mapping in both apps, indexers, naming, the Plex connection.
 6. Connect Seerr to Plex, Sonarr and Radarr ([Seerr](Seerr-and-Cloudflare-tunnel)), and add the media names to Pi-hole ([Media stack overview](Media-stack-overview#local-dns-names)).
 

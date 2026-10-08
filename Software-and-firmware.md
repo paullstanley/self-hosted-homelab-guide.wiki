@@ -614,7 +614,7 @@ codesign --force --deep -s - /Applications/Sonarr.app && xattr -rd com.apple.qua
 
 - **Jackett releases almost daily**, mostly fixes to indexer definitions. An install that never updates slowly loses indexers. Prefer auto-update, or update by hand at least monthly.
 - Settings live in `~/.config/Jackett` (or `~/Library/Application Support/Jackett`), not the program folder, so they survive an update.
-- FlareSolverr (for Cloudflare-protected indexers) has no macOS build; its README also says no captcha solver currently works ([FlareSolverr](https://github.com/FlareSolverr/FlareSolverr)).
+- FlareSolverr (for Cloudflare-protected indexers) has no macOS build; its README also says no captcha solver currently works. This build runs it on the cluster: [FlareSolverr](#flaresolverr).
 
 ## Prowlarr (instead of Jackett)
 
@@ -627,6 +627,20 @@ codesign --force --deep -s - /Applications/Sonarr.app && xattr -rd com.apple.qua
 | **Check version** | **System > Status** |
 
 - **Not verified:** Prowlarr was not installed in the build.
+
+## FlareSolverr
+
+| | |
+| --- | --- |
+| **Where** | [FlareSolverr/FlareSolverr](https://github.com/FlareSolverr/FlareSolverr), [releases](https://github.com/FlareSolverr/FlareSolverr/releases). Image `ghcr.io/flaresolverr/flaresolverr` (also `flaresolverr/flaresolverr` on Docker Hub), multi-arch: amd64, arm64, arm/v7, 386 |
+| **Download** | Newest seen in October 2026: **v3.5.0** (marked Latest). Ready-made binaries exist for Windows x64 and Linux x64 only; the cluster uses the image. The manifest [`files/flaresolverr/flaresolverr.yaml`](https://github.com/paullstanley/homelab-k3s-public/blob/main/files/flaresolverr/flaresolverr.yaml) ships with `:latest` |
+| **First install** | `sudo kubectl apply -f files/flaresolverr/flaresolverr.yaml` ([FlareSolverr for Jackett and Prowlarr](FlareSolverr-for-Jackett-and-Prowlarr#step-3-apply-it)). **Not yet applied by the author** |
+| **Update** | Change the `image:` tag in the manifest to the new release (for example `ghcr.io/flaresolverr/flaresolverr:v3.5.0`), then `sudo kubectl apply -f files/flaresolverr/flaresolverr.yaml` and `sudo kubectl -n flaresolverr rollout status deploy/flaresolverr`. With `:latest` and `imagePullPolicy: IfNotPresent`, a node keeps its cached image, so pin a tag to control updates. No data to back up |
+| **Check version** | `curl -s http://192.168.50.13:8191/` from the Jackett host; the JSON reply has a `version` field next to `"msg": "FlareSolverr is ready!"` |
+
+- **Skip v3.4.4.** Its release notes report a Linux binary bug; use v3.4.3 or v3.4.5 and later.
+- Update when indexers start timing out or failing with challenges that used to pass; Jackett's troubleshooting page lists updating FlareSolverr as a fix for timeouts.
+- No release adds captcha solving: the README says none of the captcha solvers work at this time.
 
 ## qBittorrent (Windows)
 
@@ -681,12 +695,13 @@ Update from the edge of the network inwards, and the cluster from the bottom up.
 | 16 | Seerr | Monthly | Config volume backup | Public name loads |
 | 17 | cloudflared | With the Pi's `apt` updates | | Tunnel healthy |
 | 18 | Jackett (or Prowlarr) | Automatic; by hand at least monthly if auto-update is off | | Indexer tests pass in Sonarr and Radarr |
-| 19 | Sonarr, then Radarr | Monthly, on `main` / `master` | **Backup Now** in each app | **System > Status** Health clean; download client test passes |
-| 20 | Plex Media Server | Each public release; security releases promptly | Quit Plex; data folder backup | Remote Access green; one stream from outside |
-| 21 | VPN app on the torrent PC | When the vendor releases | | `Get-NetAdapter` shows the adapter under the same name |
-| 22 | qBittorrent | Each stable release, not release candidates | `qBittorrent.ini` and `BT_backup` | `qbit-check.ps1`; Sonarr and Radarr download client tests |
+| 19 | FlareSolverr (if used) | When a release fixes something you need, or when challenges that used to pass start failing | Note the current tag | `curl` shows the new `version`; the Cloudflare-protected indexers pass **Test** in Jackett |
+| 20 | Sonarr, then Radarr | Monthly, on `main` / `master` | **Backup Now** in each app | **System > Status** Health clean; download client test passes |
+| 21 | Plex Media Server | Each public release; security releases promptly | Quit Plex; data folder backup | Remote Access green; one stream from outside |
+| 22 | VPN app on the torrent PC | When the vendor releases | | `Get-NetAdapter` shows the adapter under the same name |
+| 23 | qBittorrent | Each stable release, not release candidates | `qBittorrent.ini` and `BT_backup` | `qbit-check.ps1`; Sonarr and Radarr download client tests |
 
-The media rows are independent of the cluster rows; they only need the LAN. Update the VPN app before qBittorrent, because the binding depends on the adapter's name.
+The media rows are independent of the cluster rows; they only need the LAN. FlareSolverr is the exception: it runs on the cluster. Update the VPN app before qBittorrent, because the binding depends on the adapter's name.
 
 After any of these, retake the backups ([Backups and secrets](Backups-and-secrets)).
 
@@ -754,6 +769,9 @@ After an update round, run [Step 1](#step-1-find-out-what-you-run-now) again and
 - [Servarr wiki: Radarr FAQ](https://wiki.servarr.com/radarr/faq): Radarr's branches and the v6 changes.
 - [Jackett on GitHub](https://github.com/Jackett/Jackett): macOS requirements, the service install and manual updates.
 - [Prowlarr releases](https://github.com/Prowlarr/Prowlarr/releases): current Prowlarr builds.
+- [FlareSolverr on GitHub](https://github.com/FlareSolverr/FlareSolverr): images, platforms, the captcha-solver status.
+- [FlareSolverr releases](https://github.com/FlareSolverr/FlareSolverr/releases): release tags and the v3.4.4 note.
+- [Jackett troubleshooting: FlareSolverr](https://github.com/Jackett/Jackett/wiki/Troubleshooting#error-connecting-to-flaresolverr-server): updating FlareSolverr as a fix for timeouts.
 - [qBittorrent download](https://www.qbittorrent.org/download): the official installers and the libtorrent choice.
 - [qBittorrent news](https://www.qbittorrent.org/news): release dates, the 5.2.4 Web UI hardening and the Microsoft Store warning.
 - [Proton VPN: Allow LAN connections](https://protonvpn.com/support/lan-connections): the setting the downloader depends on.

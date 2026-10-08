@@ -37,12 +37,16 @@
 - [Kasa across networks](Kasa-across-networks)
 - [Homebridge cameras](Homebridge-cameras)
 - [Seerr and Cloudflare tunnel](Seerr-and-Cloudflare-tunnel)
+- [Client devices](Client-devices)
+
+**Media**
+
 - [Media stack overview](Media-stack-overview)
 - [Plex Media Server](Plex-Media-Server)
 - [Sonarr and Radarr](Sonarr-and-Radarr)
 - [Jackett and Prowlarr](Jackett-and-Prowlarr)
+- [FlareSolverr for Jackett and Prowlarr](FlareSolverr-for-Jackett-and-Prowlarr)
 - [qBittorrent on Windows with a VPN](qBittorrent-on-Windows-with-a-VPN)
-- [Client devices](Client-devices)
 
 **Operations**
 
