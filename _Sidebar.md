@@ -3,6 +3,7 @@
 **Start here**
 
 - [Overview](Overview)
+- [Build from nothing](Build-from-nothing)
 - [Conventions](Conventions)
 
 **Hardware**
@@ -44,6 +45,8 @@
 - [Backups and secrets](Backups-and-secrets)
 - [Maintenance](Maintenance)
 - [Troubleshooting](Troubleshooting)
+- [Software and firmware](Software-and-firmware)
+- [Security review](Security-review)
 - [References](References)
 
 [Files and scripts](https://github.com/paullstanley/homelab-k3s-public/tree/main/files)
