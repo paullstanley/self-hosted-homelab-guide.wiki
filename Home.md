@@ -50,6 +50,7 @@ The guides are **modular**. Each page stands on its own: if you only own one of 
 | Prove a build or a change works | [Verification](Verification) |
 | Back everything up, and keep secrets out of Git | [Backups and secrets](Backups-and-secrets) |
 | Reboots, upgrades, periodic checks | [Maintenance](Maintenance) |
+| See every node, pod, Service, ingress route and Pi-hole on one page (Prometheus and Grafana) | [Monitoring with Grafana](Monitoring-with-Grafana) |
 | Where each firmware and software package comes from, and how to update it | [Software and firmware](Software-and-firmware) |
 | Review the router and access point settings, and export them without leaking secrets | [Security review](Security-review) |
 | Fix a problem | [Troubleshooting](Troubleshooting) |
@@ -70,7 +71,7 @@ The short version is below. The full version, with downloads, flashing, first bo
 | 7 | Optional fourth server | [Mac in a Lima VM](Mac-in-a-Lima-VM) |
 | 8 | Apps | [Homebridge](Homebridge-on-k3s), [Kasa](Kasa-across-networks), [Cameras](Homebridge-cameras), [Seerr](Seerr-and-Cloudflare-tunnel) |
 | 9 | Optional media server (a Mac and a Windows PC outside the cluster) | [Media stack overview](Media-stack-overview), [Plex](Plex-Media-Server), [qBittorrent behind a VPN](qBittorrent-on-Windows-with-a-VPN), [Jackett and Prowlarr](Jackett-and-Prowlarr), optionally [FlareSolverr](FlareSolverr-for-Jackett-and-Prowlarr), [Sonarr and Radarr](Sonarr-and-Radarr) |
-| 10 | Optional hardening | [Node firewall](Node-firewall) |
+| 10 | Optional hardening and monitoring | [Node firewall](Node-firewall), [Monitoring with Grafana](Monitoring-with-Grafana) |
 | 11 | Tidy up addresses and names | [Address plan](Address-plan) |
 | 12 | Prove it, back it up | [Verification](Verification), [Backups and secrets](Backups-and-secrets) |
 

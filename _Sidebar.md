@@ -53,6 +53,7 @@
 - [Verification](Verification)
 - [Backups and secrets](Backups-and-secrets)
 - [Maintenance](Maintenance)
+- [Monitoring with Grafana](Monitoring-with-Grafana)
 - [Troubleshooting](Troubleshooting)
 - [Software and firmware](Software-and-firmware)
 - [Security review](Security-review)
